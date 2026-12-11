@@ -1,0 +1,27 @@
+Mini Support Desk: Customer support request management system
+
+Features: 
+- Dashboard:
+ - Show requests
+ - Show open/close requests
+ - Show high proirity requests
+ - Requests chart based on time
+- Ticket management:
+ - Show requests list
+ - Search, filter and sort
+ - Request single page
+- Create ticket:
+ - New request
+ - Select proirity, category
+ - Form validation
+- Ticket details:
+ - Change request status
+ - Add caption or answer
+- Appreance settings: 
+ - Dark/Light mode
+ - Responsive design
+ - Error/Loading/Empty status management
+
+Tecnologies: [ React, TypeScript, Tailwind ]
+
+Libraries: [ react-hook-form, zod, react-router, recharts ]
