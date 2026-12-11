@@ -1,8 +1,8 @@
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { useNavigate } from "react-router";
-import FormInput from "../../feature/forms/FormInput";
-import FormPassword from "../../feature/forms/FormPassword";
+import FormInput from "../components/forms/FormInput";
+import FormPassword from "../components/forms/FormPassword";
 
 type AuthFormType = {
   email: string;
@@ -20,6 +20,7 @@ function Auth() {
   const handleFormSubmit = (data: AuthFormType) => {
     if (data.email === "test@gmail.com" && data.password === "12341234") {
       navigate("/");
+      toast.success("با موفقیت وارد شدید.");
     } else {
       toast.error("نام کاربری یا رمز عبور اشتباه است!");
     }
