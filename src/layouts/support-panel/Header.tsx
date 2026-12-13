@@ -18,7 +18,7 @@ function Header() {
           پنل مدیریت درخواست‌های مشتریان
         </p>
       </div>
-      <div>
+      <div className="flex gap-2">
         <ToggleThemeButton />
       </div>
     </Panel>

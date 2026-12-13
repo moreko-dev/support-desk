@@ -12,6 +12,14 @@ const routes: RouteObject[] = [
         index: true,
         element: <Dashboard />,
       },
+      {
+        path: "tickets",
+        children: [
+          { index: true, element: <>تیکت‌ها</> },
+          { path: "add", element: <>افزون تیکت</> },
+          { path: ":ticketStatus", element: <>فیلتر تیکت‌ها</> },
+        ],
+      },
     ],
   },
   {

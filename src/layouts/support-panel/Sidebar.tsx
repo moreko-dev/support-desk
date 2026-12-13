@@ -1,5 +1,7 @@
 import type { IconType } from "react-icons";
-import { LuLayoutDashboard, LuTickets, LuUserRound, LuX } from "react-icons/lu";
+import { GoIssueOpened } from "react-icons/go";
+import { IoCheckmarkDoneOutline, IoTimeOutline } from "react-icons/io5";
+import { LuLayoutDashboard, LuSettings, LuTickets, LuX } from "react-icons/lu";
 import { NavLink } from "react-router";
 import Panel from "../../components/Panel";
 import GhostButton from "../../components/buttons/GhostButton";
@@ -9,23 +11,60 @@ type SidebarLinkType = {
   Icon: IconType;
   label: string;
   to: string;
+  end?: boolean;
 };
 
-const sidebarLinks: SidebarLinkType[] = [
+type SidebarLinksType = {
+  title: string;
+  links: SidebarLinkType[];
+};
+
+const sidebarLinks: SidebarLinksType[] = [
   {
-    Icon: LuLayoutDashboard,
-    label: "داشبورد",
-    to: "/",
+    title: "محیط کار",
+    links: [
+      {
+        Icon: LuLayoutDashboard,
+        label: "داشبورد",
+        to: "/",
+      },
+    ],
   },
   {
-    Icon: LuUserRound,
-    label: "مشتریان",
-    to: "/customer",
+    title: "تیکت‌ها",
+    links: [
+      {
+        Icon: LuTickets,
+        label: "همه‌ی تیکت‌ها",
+        to: "/tickets",
+        end: true,
+      },
+      {
+        Icon: GoIssueOpened,
+        label: "تیکت‌های باز",
+        to: "/tickets/open",
+      },
+      {
+        Icon: IoTimeOutline,
+        label: "تیکت‌های درانتظار",
+        to: "/tickets/pending",
+      },
+      {
+        Icon: IoCheckmarkDoneOutline,
+        label: "تیکت‌های حل‌شده",
+        to: "/tickets/resolved",
+      },
+    ],
   },
   {
-    Icon: LuTickets,
-    label: "تیکت‌ها",
-    to: "/tickets",
+    title: "سایر",
+    links: [
+      {
+        Icon: LuSettings,
+        label: "تنظیمات",
+        to: "/settings",
+      },
+    ],
   },
 ];
 
@@ -54,9 +93,18 @@ function Sidebar({
             </GhostButton>
           </div>
         )}
-        <div className="flex flex-col gap-2">
-          {sidebarLinks.map((item) => (
-            <SidebarItem {...item} />
+        <div className="flex flex-col gap-4">
+          {sidebarLinks.map(({ title, links }, index) => (
+            <div key={index} className="flex flex-col gap-1">
+              <span className="text-gray-700 dark:text-gray-300 select-none">
+                {title}
+              </span>
+              <div className="ps-2 flex flex-col gap-2">
+                {links.map((item, index) => (
+                  <SidebarItem key={index} {...item} />
+                ))}
+              </div>
+            </div>
           ))}
         </div>
       </Panel>
@@ -64,15 +112,16 @@ function Sidebar({
   );
 }
 
-function SidebarItem({ Icon, label, to }: SidebarLinkType) {
+function SidebarItem({ Icon, label, to, end }: SidebarLinkType) {
   return (
     <NavLink
       to={to}
       className={({ isActive }) =>
         `${isActive ? "pointer-events-none [&>*:first-child]:bg-gray-200/50! [&>*:first-child]:dark:bg-gray-800/50! [&>*:first-child>*]:-translate-x-1 [&>*:first-child>*]:text-amber-600! [&>*:first-child>*]:dark:text-amber-400!" : ""}`
       }
+      {...(end && { end: true })}
     >
-      <SidebarLink className="flex gap-1 items-center w-full py-1!">
+      <SidebarLink className="flex gap-2 items-center w-full py-1!">
         <Icon />
         <span>{label}</span>
       </SidebarLink>
