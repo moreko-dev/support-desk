@@ -23,6 +23,7 @@ function FormPassword({ labelKey, label, error, ...rest }: FormPasswordProps) {
           {...rest}
         />
         <button
+          type="button"
           className="cursor-pointer outline-none p-2 bg-gray-200 dark:bg-gray-800 not-dark:shadow border border-transparent dark:border-gray-700 rounded transition-colors duration-200 hover:border-amber-500"
           onClick={() => setShow((prev) => !prev)}
         >

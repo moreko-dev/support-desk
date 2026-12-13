@@ -1,8 +1,12 @@
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
+import { LuLoader } from "react-icons/lu";
 import { useNavigate } from "react-router";
 import FormInput from "../components/forms/FormInput";
 import FormPassword from "../components/forms/FormPassword";
+import useAuth from "../hooks/useAuth";
+import { getErrorMessage } from "../lib/supabaseErrors";
+import { signIn } from "../services/api/auth";
 
 type AuthFormType = {
   email: string;
@@ -10,20 +14,24 @@ type AuthFormType = {
 };
 
 function Auth() {
+  const navigate = useNavigate();
+  const { user } = useAuth();
+  if (user) navigate("/");
+
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    formState: { errors, isSubmitting },
   } = useForm<AuthFormType>();
-  const navigate = useNavigate();
 
-  const handleFormSubmit = (data: AuthFormType) => {
-    if (data.email === "test@gmail.com" && data.password === "12341234") {
-      navigate("/");
-      toast.success("با موفقیت وارد شدید.");
-    } else {
-      toast.error("نام کاربری یا رمز عبور اشتباه است!");
+  const handleFormSubmit = async (formData: AuthFormType) => {
+    const { error } = await signIn(formData.email, formData.password);
+    if (error) {
+      toast.error(getErrorMessage(error));
+      return;
     }
+    navigate("/");
+    toast.success("با موفقیت وارد شدید!");
   };
 
   return (
@@ -53,7 +61,11 @@ function Auth() {
               required: "رمز عبور نامعتبر است.",
             })}
           />
-          <button className="cursor-pointer outline-none p-2 mt-4 not-dark:shadow bg-sky-500 text-gray-50! rounded transition-colors duration-200 hover:bg-sky-600">
+          <button
+            className="cursor-pointer flex gap-2 justify-center items-center outline-none p-2 mt-4 not-dark:shadow bg-sky-500 text-gray-50! rounded transition-colors duration-200 hover:bg-sky-600 disabled:brightness-50 disabled:cursor-not-allowed"
+            disabled={isSubmitting}
+          >
+            {isSubmitting && <LuLoader className="animate-spin" />}
             ورود به سیستم
           </button>
         </form>

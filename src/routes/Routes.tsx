@@ -2,22 +2,28 @@ import { createBrowserRouter, type RouteObject } from "react-router";
 import PanelLayout from "../layouts/support-panel/PanelLayout";
 import Auth from "../pages/Auth";
 import Dashboard from "../pages/Dashboard";
+import ProtectedRoute from "./ProtectedRoute";
 
 const routes: RouteObject[] = [
   {
-    path: "/",
-    element: <PanelLayout />,
+    element: <ProtectedRoute />,
     children: [
       {
-        index: true,
-        element: <Dashboard />,
-      },
-      {
-        path: "tickets",
+        path: "/",
+        element: <PanelLayout />,
         children: [
-          { index: true, element: <>تیکت‌ها</> },
-          { path: "add", element: <>افزون تیکت</> },
-          { path: ":ticketStatus", element: <>فیلتر تیکت‌ها</> },
+          {
+            index: true,
+            element: <Dashboard />,
+          },
+          {
+            path: "tickets",
+            children: [
+              { index: true, element: <>تیکت‌ها</> },
+              { path: "add", element: <>افزون تیکت</> },
+              { path: ":ticketStatus", element: <>فیلتر تیکت‌ها</> },
+            ],
+          },
         ],
       },
     ],
