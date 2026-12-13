@@ -17,8 +17,8 @@ function Header() {
         <ToggleMobileMenu />
       </div>
       <div className="flex-1">
-        <h1 className="text-xl mb-1">پنل مدیریت مشتریان</h1>
-        <p className="text-sm text-gray-800 dark:text-gray-300">
+        <h1 className="text-xl mb-1 line-clamp-1">پنل مدیریت مشتریان</h1>
+        <p className="text-sm text-gray-800 dark:text-gray-300 line-clamp-1">
           پنل مدیریت درخواست‌های مشتریان
         </p>
       </div>

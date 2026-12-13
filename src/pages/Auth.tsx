@@ -5,7 +5,7 @@ import { useNavigate } from "react-router";
 import FormInput from "../components/forms/FormInput";
 import FormPassword from "../components/forms/FormPassword";
 import useAuth from "../hooks/useAuth";
-import { getErrorMessage } from "../lib/supabaseErrors";
+import { getAuthErrorMessage } from "../lib/supabaseErrors";
 import { signIn } from "../services/api/auth";
 
 type AuthFormType = {
@@ -27,7 +27,7 @@ function Auth() {
   const handleFormSubmit = async (formData: AuthFormType) => {
     const { error } = await signIn(formData.email, formData.password);
     if (error) {
-      toast.error(getErrorMessage(error));
+      toast.error(getAuthErrorMessage(error));
       return;
     }
     navigate("/");

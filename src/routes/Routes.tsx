@@ -2,6 +2,7 @@ import { createBrowserRouter, type RouteObject } from "react-router";
 import PanelLayout from "../layouts/support-panel/PanelLayout";
 import Auth from "../pages/Auth";
 import Dashboard from "../pages/Dashboard";
+import Tickets from "../pages/Tickets";
 import ProtectedRoute from "./ProtectedRoute";
 
 const routes: RouteObject[] = [
@@ -19,7 +20,7 @@ const routes: RouteObject[] = [
           {
             path: "tickets",
             children: [
-              { index: true, element: <>تیکت‌ها</> },
+              { index: true, element: <Tickets /> },
               { path: "add", element: <>افزون تیکت</> },
               { path: ":ticketStatus", element: <>فیلتر تیکت‌ها</> },
             ],

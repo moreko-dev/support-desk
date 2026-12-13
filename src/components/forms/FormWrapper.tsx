@@ -1,5 +1,12 @@
-function FormWrapper({ children }: { children: React.ReactNode }) {
-  return <div className="flex flex-col gap-1">{children}</div>;
+function FormWrapper({
+  children,
+  direction = "col",
+}: {
+  children: React.ReactNode;
+  direction?: "col" | "row";
+}) {
+  const DIR = { col: "flex-col", row: "flex-row items-center" };
+  return <div className={`flex ${DIR[direction]} gap-1`}>{children}</div>;
 }
 
 export default FormWrapper;

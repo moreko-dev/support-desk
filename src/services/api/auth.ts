@@ -33,7 +33,7 @@ export async function getUser(): Promise<UserResponse> {
 export function listenToAuthChanges(callback: (user: User | null) => void) {
   const {
     data: { subscription },
-  } = supabase.auth.onAuthStateChange((event, session) =>
+  } = supabase.auth.onAuthStateChange((_, session) =>
     callback(session?.user ?? null),
   );
 

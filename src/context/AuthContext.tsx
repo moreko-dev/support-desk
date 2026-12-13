@@ -1,7 +1,7 @@
 import { type User } from "@supabase/supabase-js";
 import { createContext, useEffect, useState } from "react";
 import toast from "react-hot-toast";
-import { getErrorMessage } from "../lib/supabaseErrors";
+import { getAuthErrorMessage } from "../lib/supabaseErrors";
 import {
   getUser,
   listenToAuthChanges,
@@ -39,7 +39,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
 
   const signOut = async () => {
     const { error } = await signOutService();
-    if (error) toast.error(getErrorMessage(error));
+    if (error) toast.error(getAuthErrorMessage(error));
   };
 
   return (

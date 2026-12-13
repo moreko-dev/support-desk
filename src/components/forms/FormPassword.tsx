@@ -11,6 +11,7 @@ type FormPasswordProps = {
 
 function FormPassword({ labelKey, label, error, ...rest }: FormPasswordProps) {
   const [show, setShow] = useState(false);
+  const { className, ...moreProps } = rest;
 
   return (
     <FormWrapper>
@@ -19,8 +20,8 @@ function FormPassword({ labelKey, label, error, ...rest }: FormPasswordProps) {
         <input
           type={show ? "text" : "password"}
           id={labelKey}
-          className="flex-1 outline-none px-2 py-1 bg-gray-200 dark:bg-gray-800 not-dark:shadow border border-transparent dark:border-gray-700 rounded transition-colors duration-200 focus:border-amber-500"
-          {...rest}
+          className={`flex-1 outline-none px-2 py-1 bg-gray-200 dark:bg-gray-800 not-dark:shadow border border-transparent dark:border-gray-700 rounded transition-colors duration-200 focus:border-amber-500 ${className}`}
+          {...moreProps}
         />
         <button
           type="button"
