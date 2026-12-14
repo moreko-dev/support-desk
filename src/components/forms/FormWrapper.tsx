@@ -6,7 +6,9 @@ function FormWrapper({
   direction?: "col" | "row";
 }) {
   const DIR = { col: "flex-col", row: "flex-row items-center" };
-  return <div className={`flex ${DIR[direction]} gap-1`}>{children}</div>;
+  return (
+    <div className={`w-full flex ${DIR[direction]} gap-1`}>{children}</div>
+  );
 }
 
 export default FormWrapper;

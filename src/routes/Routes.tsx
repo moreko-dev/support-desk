@@ -1,5 +1,6 @@
 import { createBrowserRouter, type RouteObject } from "react-router";
 import PanelLayout from "../layouts/support-panel/PanelLayout";
+import AddTickets from "../pages/AddTickets";
 import Auth from "../pages/Auth";
 import Dashboard from "../pages/Dashboard";
 import Tickets from "../pages/Tickets";
@@ -21,7 +22,7 @@ const routes: RouteObject[] = [
             path: "tickets",
             children: [
               { index: true, element: <Tickets /> },
-              { path: "add", element: <>افزون تیکت</> },
+              { path: "new", element: <AddTickets /> },
               { path: ":ticketStatus", element: <>فیلتر تیکت‌ها</> },
             ],
           },

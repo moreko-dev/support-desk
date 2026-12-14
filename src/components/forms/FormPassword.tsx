@@ -4,18 +4,28 @@ import FormError from "./FormError";
 import FormWrapper from "./FormWrapper";
 
 type FormPasswordProps = {
+  isRequired?: boolean;
   labelKey: string;
   label: string;
   error?: string;
 } & Omit<ComponentProps<"input">, "id">;
 
-function FormPassword({ labelKey, label, error, ...rest }: FormPasswordProps) {
+function FormPassword({
+  isRequired = false,
+  labelKey,
+  label,
+  error,
+  ...rest
+}: FormPasswordProps) {
   const [show, setShow] = useState(false);
   const { className, ...moreProps } = rest;
 
   return (
     <FormWrapper>
-      <label htmlFor={labelKey}>{label}</label>
+      <label htmlFor={labelKey} className="select-none flex gap-1">
+        {label}
+        {isRequired && <span className="text-red-500">*</span>}
+      </label>
       <div className="flex gap-1">
         <input
           type={show ? "text" : "password"}

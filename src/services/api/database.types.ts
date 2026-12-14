@@ -1,3 +1,13 @@
+export type TicketStatusType = "open" | "pending" | "resolved";
+export type TicketPriorityType = "low" | "medium" | "high";
+export type ActivityActionType =
+  | "created"
+  | "status_changed"
+  | "priority_changed"
+  | "category_changed"
+  | "reopened";
+export type CommentType = "reply" | "internal_note";
+
 export type Json =
   | string
   | number
@@ -68,7 +78,7 @@ export type Database = {
           created_at: string;
           id: string;
           ticket_id: string;
-          type: string;
+          type: CommentType;
         };
         ComputedFields: never;
         Insert: {
@@ -77,7 +87,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           ticket_id?: string;
-          type?: string;
+          type?: CommentType;
         };
         Update: {
           author_type?: string;
@@ -85,7 +95,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           ticket_id?: string;
-          type?: string;
+          type?: CommentType;
         };
         Relationships: [
           {
@@ -124,7 +134,7 @@ export type Database = {
       };
       ticket_activities: {
         Row: {
-          action: string;
+          action: ActivityActionType;
           created_at: string;
           id: string;
           new_value: string | null;
@@ -133,7 +143,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
-          action?: string;
+          action?: ActivityActionType;
           created_at?: string;
           id?: string;
           new_value?: string | null;
@@ -141,7 +151,7 @@ export type Database = {
           ticket_id?: string;
         };
         Update: {
-          action?: string;
+          action?: ActivityActionType;
           created_at?: string;
           id?: string;
           new_value?: string | null;
@@ -165,9 +175,9 @@ export type Database = {
           customer_id: string;
           description: string;
           id: string;
-          priority: string;
+          priority: TicketPriorityType;
           resolved_at: string | null;
-          status: string;
+          status: TicketStatusType;
           ticket_number: number;
           title: string;
           updated_at: string;
@@ -179,9 +189,9 @@ export type Database = {
           customer_id?: string;
           description?: string;
           id?: string;
-          priority?: string;
+          priority?: TicketPriorityType;
           resolved_at?: string | null;
-          status?: string;
+          status?: TicketStatusType;
           ticket_number?: number;
           title?: string;
           updated_at?: string;
@@ -192,9 +202,9 @@ export type Database = {
           customer_id?: string;
           description?: string;
           id?: string;
-          priority?: string;
+          priority?: TicketPriorityType;
           resolved_at?: string | null;
-          status?: string;
+          status?: TicketStatusType;
           ticket_number?: number;
           title?: string;
           updated_at?: string;
