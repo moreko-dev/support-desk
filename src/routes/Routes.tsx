@@ -3,6 +3,7 @@ import PanelLayout from "../layouts/support-panel/PanelLayout";
 import AddTickets from "../pages/AddTickets";
 import Auth from "../pages/Auth";
 import Dashboard from "../pages/Dashboard";
+import SingleTicketDetails from "../pages/SingleTicketDetails";
 import Tickets from "../pages/Tickets";
 import ProtectedRoute from "./ProtectedRoute";
 
@@ -23,7 +24,13 @@ const routes: RouteObject[] = [
             children: [
               { index: true, element: <Tickets /> },
               { path: "new", element: <AddTickets /> },
-              { path: ":ticketStatus", element: <>فیلتر تیکت‌ها</> },
+              {
+                path: ":ticketId",
+                children: [
+                  { index: true, element: <SingleTicketDetails /> },
+                  { path: "edit", element: <>Single ticket edit</> },
+                ],
+              },
             ],
           },
         ],

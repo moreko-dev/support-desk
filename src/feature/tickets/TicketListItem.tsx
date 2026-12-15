@@ -1,56 +1,30 @@
 import { IoIosDoneAll } from "react-icons/io";
-import { LuEye, LuPencil, LuPlus, LuTrash2 } from "react-icons/lu";
+import { LuPencil, LuPlus, LuTrash2 } from "react-icons/lu";
+import { Link } from "react-router";
 import DangerButton from "../../components/buttons/DangerButton";
 import PrimaryButton from "../../components/buttons/PrimaryButton";
-import RegularButton from "../../components/buttons/RegularButton";
 import Panel from "../../components/Panel";
-import { ticketPriorities, ticketStatuses } from "../../data/Constants";
+import {
+  PRIORITY_DOT,
+  STATUS_DOT,
+  ticketPriorities,
+  ticketStatuses,
+} from "../../data/Constants";
 import type {
   TicketPriorityType,
   TicketStatusType,
 } from "../../services/api/database.types";
-import type { Ticket } from "../../services/api/tickets";
+import type { ResponsableTicket } from "../../types/Types";
+import { convertDate2Persian } from "../../utils/Utils";
+import Badge from "../common/Badge";
 
-const PRIORITY_DOT: Record<string, string> = {
-  low: "bg-gray-400",
-  medium: "bg-amber-500",
-  high: "bg-orange-500",
-};
-
-const STATUS_DOT: Record<string, string> = {
-  open: "bg-blue-500",
-  pending: "bg-amber-500",
-  resolved: "bg-green-500",
-};
-
-const formatDate = (value?: string | null) => {
-  if (!value) return null;
-  const date = new Date(value);
-  return Number.isNaN(date.getTime())
-    ? null
-    : date.toLocaleDateString("fa-IR-u-ca-persian", {
-        year: "numeric",
-        month: "long",
-        day: "numeric",
-      });
-};
-
-function Badge({ label, dot }: { label: string; dot: string }) {
-  return (
-    <span className="inline-flex items-center gap-1.5 rounded-full border border-gray-200 bg-gray-50 px-2.5 py-0.5 text-xs font-medium text-gray-700 dark:border-gray-700 dark:bg-gray-800 dark:text-gray-200">
-      <span className={`h-1.5 w-1.5 rounded-full ${dot}`} />
-      {label}
-    </span>
-  );
-}
-
-function TicketListItem({ ticket }: { ticket: Ticket }) {
+function TicketListItem({ ticket }: { ticket: ResponsableTicket }) {
   const priority: TicketPriorityType | undefined = ticket.priority;
   const status: TicketStatusType | undefined = ticket.status;
 
-  const created = formatDate(ticket.created_at);
-  const updated = formatDate(ticket.updated_at);
-  const resolved = formatDate(ticket.resolved_at);
+  const created = convertDate2Persian(ticket.created_at);
+  const updated = convertDate2Persian(ticket.updated_at);
+  const resolved = convertDate2Persian(ticket.resolved_at);
 
   return (
     <Panel className="flex h-full flex-col" hoverable>
@@ -75,12 +49,14 @@ function TicketListItem({ ticket }: { ticket: Ticket }) {
       </header>
 
       <div className="mt-3 min-w-0 flex-1">
-        <h3
-          className="line-clamp-1 text-base font-semibold text-gray-900 dark:text-gray-50"
-          title={ticket.title}
-        >
-          {ticket.title || "Untitled ticket"}
-        </h3>
+        <Link to={`${ticket.id}`}>
+          <h3
+            className="line-clamp-1 text-base font-semibold text-gray-900 dark:text-gray-50 transition-colors duration-200 hover:text-sky-500"
+            title={ticket.title}
+          >
+            {ticket.title || "Untitled ticket"}
+          </h3>
+        </Link>
         {ticket.description && (
           <p className="mt-1 line-clamp-3 text-sm leading-relaxed text-gray-600 dark:text-gray-400">
             {ticket.description}
@@ -111,14 +87,12 @@ function TicketListItem({ ticket }: { ticket: Ticket }) {
         </div>
 
         <div className="flex items-center justify-end gap-2">
-          <RegularButton className="text-base!">
-            <LuEye />
-          </RegularButton>
-
-          <PrimaryButton className="text-base!">
-            <LuPencil />
-          </PrimaryButton>
-          <DangerButton className="text-base!">
+          <Link to={`${ticket.id}/edit`} className="flex">
+            <PrimaryButton className="text-base! p-1!">
+              <LuPencil />
+            </PrimaryButton>
+          </Link>
+          <DangerButton className="text-base! p-1!">
             <LuTrash2 />
           </DangerButton>
         </div>

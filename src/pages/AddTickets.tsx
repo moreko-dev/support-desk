@@ -13,20 +13,12 @@ import CategorySelector from "../feature/add-ticket/CategorySelector";
 import CustomerSelector from "../feature/add-ticket/CustomerSelector";
 import PageHeader from "../feature/common/PageHeader";
 import useCreateTicket from "../hooks/useCreateTicket";
-import type {
-  TicketPriorityType,
-  TicketStatusType,
-} from "../services/api/database.types";
+import type { PostableTicket } from "../types/Types";
 import { getPriorityOptions, getStatusOptions } from "../utils/Utils";
 
-interface AddTicketFormType {
-  title: string;
-  description: string;
-  status: TicketStatusType;
-  priority: TicketPriorityType;
-  categoryId: string | null;
-  customerId: string | null;
-}
+type FormTicketType = Omit<PostableTicket, "customer_id"> & {
+  customer_id: string | null;
+};
 
 function AddTickets() {
   const statusOptions = useMemo(() => getStatusOptions(false), []);
@@ -38,24 +30,15 @@ function AddTickets() {
     handleSubmit,
     formState: { errors },
     reset,
-  } = useForm<AddTicketFormType>({
-    defaultValues: { categoryId: null, customerId: null },
+  } = useForm<FormTicketType>({
+    defaultValues: { category_id: null, customer_id: null },
   });
   const { mutateAsync, isPending, isError, error } = useCreateTicket();
   const [categoryModalShow, setCategoryModalShow] = useState(false);
   const [customerModalShow, setCustomerModalShow] = useState(false);
 
-  const handleFormSubmit = async (formData: AddTicketFormType) => {
-    const { title, description, status, priority, categoryId, customerId } =
-      formData;
-    await mutateAsync({
-      title,
-      description,
-      status,
-      priority,
-      category_id: categoryId,
-      customer_id: customerId!,
-    });
+  const handleFormSubmit = async (formData: FormTicketType) => {
+    await mutateAsync({ ...formData } as PostableTicket);
     if (isError) {
       toast.error(error.message);
       return;
@@ -128,7 +111,7 @@ function AddTickets() {
               labelKey="category"
               label="انتخاب دسته‌بندی"
               onClick={() => setCategoryModalShow(true)}
-              error={errors.categoryId?.message}
+              error={errors.category_id?.message}
             >
               <CgArrowTopLeft />
             </FormButton>
@@ -136,7 +119,7 @@ function AddTickets() {
               labelKey="customer"
               label="انتخاب مشتریان"
               onClick={() => setCustomerModalShow(true)}
-              error={errors.customerId?.message}
+              error={errors.customer_id?.message}
             >
               <CgArrowTopLeft />
             </FormButton>
@@ -154,7 +137,7 @@ function AddTickets() {
           </PrimaryButton>
         </form>
         <Controller
-          name="categoryId"
+          name="category_id"
           control={control}
           rules={{
             required: "انتخاب دسته‌بندی الزامی است!",
@@ -169,7 +152,7 @@ function AddTickets() {
           )}
         />
         <Controller
-          name="customerId"
+          name="category_id"
           control={control}
           rules={{
             required: "انتخاب مشتری الزامی است!",

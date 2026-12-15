@@ -22,3 +22,27 @@ export function getPriorityOptions(all: boolean = true): SelectOptionType[] {
   if (all) options.unshift({ label: "همه", value: "all" });
   return options.slice();
 }
+
+export function convertDate2Persian(
+  value?: string | null,
+  detail: boolean = false,
+) {
+  if (!value) return null;
+  const date = new Date(value);
+  return Number.isNaN(date.getTime())
+    ? null
+    : date.toLocaleDateString("fa-IR-u-ca-persian", {
+        year: "numeric",
+        month: "long",
+        day: "numeric",
+        ...(detail && {
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit",
+        }),
+      });
+}
+
+export async function copy2Clipboard(text: string): Promise<void> {
+  await navigator.clipboard.writeText(text);
+}

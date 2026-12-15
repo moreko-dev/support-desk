@@ -1,11 +1,14 @@
 export type TicketStatusType = "open" | "pending" | "resolved";
+
 export type TicketPriorityType = "low" | "medium" | "high";
+
 export type ActivityActionType =
   | "created"
   | "status_changed"
   | "priority_changed"
   | "category_changed"
   | "reopened";
+
 export type CommentType = "reply" | "internal_note";
 
 export type Json =

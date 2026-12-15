@@ -1,46 +1,50 @@
 import { supabase } from "../../lib/supabaseClient";
-import type { Database } from "./database.types";
+import type { PostableTicket, ResponsableTicket } from "../../types/Types";
 
-type TicketTable = Database["public"]["Tables"]["tickets"];
-type TicketInsert = TicketTable["Insert"];
-type TicketUpdate = TicketTable["Update"];
-export type Ticket = TicketInsert;
+const selectQuery = `*, customer:customers (id, name, email, phone, created_at), category:categories (id, name, description, created_at)`;
 
-export async function getTickets() {
+export async function getTickets(): Promise<ResponsableTicket[] | null> {
   const { data, error } = await supabase
     .from("tickets")
-    .select("*")
+    .select(selectQuery)
     .order("created_at", { ascending: false });
   if (error) throw error;
   return data;
 }
 
-export async function getTicketById(id: string) {
+export async function getTicketById(
+  id: string,
+): Promise<ResponsableTicket | null> {
   const { data, error } = await supabase
     .from("tickets")
-    .select("*")
+    .select(selectQuery)
     .eq("id", id)
     .single();
   if (error) throw error;
   return data;
 }
 
-export async function createTicket(payload: TicketInsert) {
+export async function createTicket(
+  payload: PostableTicket,
+): Promise<ResponsableTicket> {
   const { data, error } = await supabase
     .from("tickets")
     .insert(payload)
-    .select()
+    .select(selectQuery)
     .single();
   if (error) throw error;
   return data;
 }
 
-export async function updateTicket(id: string, payload: TicketUpdate) {
+export async function updateTicket(
+  id: string,
+  payload: Partial<PostableTicket>,
+): Promise<ResponsableTicket> {
   const { data, error } = await supabase
     .from("tickets")
     .update(payload)
     .eq("id", id)
-    .select()
+    .select(selectQuery)
     .single();
   if (error) throw error;
   return data;
