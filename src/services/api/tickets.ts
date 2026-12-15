@@ -4,6 +4,7 @@ import type { Database } from "./database.types";
 type TicketTable = Database["public"]["Tables"]["tickets"];
 type TicketInsert = TicketTable["Insert"];
 type TicketUpdate = TicketTable["Update"];
+export type Ticket = TicketInsert;
 
 export async function getTickets() {
   const { data, error } = await supabase

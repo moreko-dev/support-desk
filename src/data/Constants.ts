@@ -3,14 +3,12 @@ import type {
   TicketStatusType,
 } from "../services/api/database.types";
 
-export const ticketStatuses: Record<TicketStatusType | "all", string> = {
-  all: "همه",
+export const ticketStatuses: Record<TicketStatusType, string> = {
   open: "باز",
   pending: "در انتظار",
   resolved: "حل شده",
 };
-export const ticketPriorities: Record<TicketPriorityType | "all", string> = {
-  all: "همه",
+export const ticketPriorities: Record<TicketPriorityType, string> = {
   low: "پایین",
   medium: "متوسط",
   high: "بالا",

@@ -4,6 +4,7 @@ import type { Database } from "./database.types";
 type CustomerTable = Database["public"]["Tables"]["customers"];
 type CustomerInsert = CustomerTable["Insert"];
 type CustomerUpdate = CustomerTable["Update"];
+export type Customer = CustomerInsert;
 
 export async function getCustomers() {
   const { data, error } = await supabase

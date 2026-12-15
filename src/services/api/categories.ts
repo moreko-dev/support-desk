@@ -4,6 +4,7 @@ import type { Database } from "./database.types";
 type CategoryTable = Database["public"]["Tables"]["categories"];
 type CategoryInsert = CategoryTable["Insert"];
 type CategoryUpdate = CategoryTable["Update"];
+export type Category = CategoryInsert;
 
 export async function getCategories() {
   const { data, error } = await supabase

@@ -4,6 +4,7 @@ import type { Database } from "./database.types";
 type CommentTable = Database["public"]["Tables"]["comments"];
 type CommentInsert = CommentTable["Insert"];
 type CommentUpdate = CommentTable["Update"];
+export type Comments = CommentInsert;
 
 export async function getComments() {
   const { data, error } = await supabase

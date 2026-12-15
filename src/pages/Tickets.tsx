@@ -1,12 +1,14 @@
 import { useMemo } from "react";
 import { HiDotsHorizontal } from "react-icons/hi";
-import { IoReload } from "react-icons/io5";
-import { LuLoader, LuPlus, LuTickets } from "react-icons/lu";
+import { LuPlus, LuTickets } from "react-icons/lu";
 import Panel from "../components/Panel";
 import RegularButton from "../components/buttons/RegularButton";
 import FormInput from "../components/forms/FormInput";
 import FormSelect from "../components/forms/FormSelect";
+import ErrorComponent from "../feature/common/ErrorComponent";
+import LoadingComponent from "../feature/common/LoadingComponent";
 import PageHeader from "../feature/common/PageHeader";
+import TicketListItem from "../feature/tickets/TicketListItem";
 import useTicket from "../hooks/useTickets";
 import { getPriorityOptions, getStatusOptions } from "../utils/Utils";
 
@@ -61,34 +63,29 @@ function Tickets() {
         </form>
       </Panel>
       <div>
-        <Panel className="flex items-center justify-center">
-          {isLoading ? (
-            <span className="select-none text-gray-500 flex gap-1 items-center">
-              <LuLoader className="animate-spin" />
-              در حال بارگزاری...
-            </span>
-          ) : isError ? (
-            <span className="select-none flex flex-col gap-2">
-              <span className="text-red-500">
-                خطایی در هنگام دریافت اطلاعات رخ داد!
-              </span>
-              <span className="block mb-2 text-center">{error.message}</span>
-              <RegularButton className="text-base! flex gap-2 items-center justify-center">
-                <IoReload />
-                تلاش مجدد
-              </RegularButton>
-            </span>
-          ) : tickets?.length === 0 ? (
+        {isLoading ? (
+          <Panel className="flex items-center justify-center">
+            <LoadingComponent />
+          </Panel>
+        ) : isError ? (
+          <Panel className="flex items-center justify-center">
+            <ErrorComponent error={error} />
+          </Panel>
+        ) : !tickets || tickets.length === 0 ? (
+          <Panel className="flex items-center justify-center">
             <span className="select-none text-gray-500">
               شما هنوز تیکتی ندارید!
             </span>
-          ) : (
-            tickets?.map((ticket) => <div>{ticket.title}</div>)
-          )}
-        </Panel>
+          </Panel>
+        ) : (
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
+            {tickets.map((ticket) => (
+              <TicketListItem key={ticket.id} ticket={ticket} />
+            ))}
+          </div>
+        )}
       </div>
     </div>
   );
 }
-
 export default Tickets;

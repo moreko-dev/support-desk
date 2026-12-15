@@ -7,13 +7,15 @@ type FormButtonProps = {
   labelKey: string;
   label: string;
   error?: string;
-} & Omit<ComponentProps<"button">, "id" | "required">;
+  value?: string;
+} & Omit<ComponentProps<"button">, "id" | "required" | "value">;
 
 function FormButton({
   isRequired = false,
   labelKey,
   label,
   error,
+  value,
   ...rest
 }: FormButtonProps) {
   const { className, children, ...moreProps } = rest;
@@ -23,6 +25,7 @@ function FormButton({
         <label htmlFor={labelKey} className="select-none flex gap-1">
           {label}
           {isRequired && <span className="text-red-500">*</span>}
+          {value && <span className="text-amber-500">({value})</span>}
         </label>
         <button
           type="button"
