@@ -1,12 +1,7 @@
 import { supabase } from "../../lib/supabaseClient";
-import type { Database } from "./database.types";
+import type { Customer, PostableCustomer } from "../../types/Types";
 
-type CustomerTable = Database["public"]["Tables"]["customers"];
-type CustomerInsert = CustomerTable["Insert"];
-type CustomerUpdate = CustomerTable["Update"];
-export type Customer = CustomerInsert;
-
-export async function getCustomers() {
+export async function getCustomers(): Promise<Customer[] | null> {
   const { data, error } = await supabase
     .from("customers")
     .select("*")
@@ -15,7 +10,7 @@ export async function getCustomers() {
   return data;
 }
 
-export async function getCustomerById(id: string) {
+export async function getCustomerById(id: string): Promise<Customer | null> {
   const { data, error } = await supabase
     .from("customers")
     .select("*")
@@ -25,7 +20,9 @@ export async function getCustomerById(id: string) {
   return data;
 }
 
-export async function createCustomer(payload: CustomerInsert) {
+export async function createCustomer(
+  payload: PostableCustomer,
+): Promise<Customer> {
   const { data, error } = await supabase
     .from("customers")
     .insert(payload)
@@ -35,7 +32,10 @@ export async function createCustomer(payload: CustomerInsert) {
   return data;
 }
 
-export async function updateCustomer(id: string, payload: CustomerUpdate) {
+export async function updateCustomer(
+  id: string,
+  payload: Partial<PostableCustomer>,
+): Promise<Customer> {
   const { data, error } = await supabase
     .from("customers")
     .update(payload)

@@ -1,7 +1,14 @@
 import type { IconType } from "react-icons";
-import { GoIssueOpened } from "react-icons/go";
-import { IoCheckmarkDoneOutline, IoTimeOutline } from "react-icons/io5";
-import { LuLayoutDashboard, LuSettings, LuTickets, LuX } from "react-icons/lu";
+import { BiCategory } from "react-icons/bi";
+import {
+  LuActivity,
+  LuLayoutDashboard,
+  LuPlus,
+  LuSettings,
+  LuTickets,
+  LuUsers,
+  LuX,
+} from "react-icons/lu";
 import { NavLink } from "react-router";
 import Panel from "../../components/Panel";
 import GhostButton from "../../components/buttons/GhostButton";
@@ -34,27 +41,45 @@ const sidebarLinks: SidebarLinksType[] = [
     title: "تیکت‌ها",
     links: [
       {
+        Icon: LuPlus,
+        label: "افزودن تیکت",
+        to: "/tickets/new",
+      },
+      {
         Icon: LuTickets,
         label: "همه‌ی تیکت‌ها",
         to: "/tickets",
         end: true,
       },
+    ],
+  },
+  {
+    title: "دسته‌بندی‌ها",
+    links: [
       {
-        Icon: GoIssueOpened,
-        label: "تیکت‌های باز",
-        to: "/tickets/open",
+        Icon: LuPlus,
+        label: "افزودن دسته‌بندی",
+        to: "/categories/new",
       },
+
       {
-        Icon: IoTimeOutline,
-        label: "تیکت‌های درانتظار",
-        to: "/tickets/pending",
-      },
-      {
-        Icon: IoCheckmarkDoneOutline,
-        label: "تیکت‌های حل‌شده",
-        to: "/tickets/resolved",
+        Icon: BiCategory,
+        label: "همه‌ی دسته‌بندی‌ها",
+        to: "/categories",
+        end: true,
       },
     ],
+  },
+  {
+    title: "مشتریان",
+    links: [
+      { Icon: LuPlus, label: "افزودن مشتری", to: "/customers/new" },
+      { Icon: LuUsers, label: "همه‌ی مشتریان", to: "/customers", end: true },
+    ],
+  },
+  {
+    title: "فعالیت‌ها",
+    links: [{ Icon: LuActivity, label: "همه‌ی فعالیت‌ها", to: "/activities" }],
   },
   {
     title: "سایر",

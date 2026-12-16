@@ -1,12 +1,7 @@
 import { supabase } from "../../lib/supabaseClient";
-import type { Database } from "./database.types";
+import type { Comment, PostableComment } from "../../types/Types";
 
-type CommentTable = Database["public"]["Tables"]["comments"];
-type CommentInsert = CommentTable["Insert"];
-type CommentUpdate = CommentTable["Update"];
-export type Comments = CommentInsert;
-
-export async function getComments() {
+export async function getComments(): Promise<Comment[] | null> {
   const { data, error } = await supabase
     .from("comments")
     .select("*")
@@ -15,7 +10,7 @@ export async function getComments() {
   return data;
 }
 
-export async function getCommentById(id: string) {
+export async function getCommentById(id: string): Promise<Comment | null> {
   const { data, error } = await supabase
     .from("comments")
     .select("*")
@@ -25,7 +20,9 @@ export async function getCommentById(id: string) {
   return data;
 }
 
-export async function createComment(payload: CommentInsert) {
+export async function createComment(
+  payload: PostableComment,
+): Promise<Comment> {
   const { data, error } = await supabase
     .from("comments")
     .insert(payload)
@@ -35,7 +32,10 @@ export async function createComment(payload: CommentInsert) {
   return data;
 }
 
-export async function updateComment(id: string, payload: CommentUpdate) {
+export async function updateComment(
+  id: string,
+  payload: Partial<PostableComment>,
+): Promise<Comment> {
   const { data, error } = await supabase
     .from("comments")
     .update(payload)

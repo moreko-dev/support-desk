@@ -1,12 +1,7 @@
 import { supabase } from "../../lib/supabaseClient";
-import type { Database } from "./database.types";
+import type { Category, PostableCategory } from "../../types/Types";
 
-type CategoryTable = Database["public"]["Tables"]["categories"];
-type CategoryInsert = CategoryTable["Insert"];
-type CategoryUpdate = CategoryTable["Update"];
-export type Category = CategoryInsert;
-
-export async function getCategories() {
+export async function getCategories(): Promise<Category[] | null> {
   const { data, error } = await supabase
     .from("categories")
     .select("*")
@@ -15,7 +10,7 @@ export async function getCategories() {
   return data;
 }
 
-export async function getCategoryById(id: string) {
+export async function getCategoryById(id: string): Promise<Category | null> {
   const { data, error } = await supabase
     .from("categories")
     .select("*")
@@ -25,7 +20,9 @@ export async function getCategoryById(id: string) {
   return data;
 }
 
-export async function createCategory(payload: CategoryInsert) {
+export async function createCategory(
+  payload: PostableCategory,
+): Promise<Category> {
   const { data, error } = await supabase
     .from("categories")
     .insert(payload)
@@ -35,7 +32,10 @@ export async function createCategory(payload: CategoryInsert) {
   return data;
 }
 
-export async function updateCategory(id: string, payload: CategoryUpdate) {
+export async function updateCategory(
+  id: string,
+  payload: Partial<PostableCategory>,
+): Promise<Category> {
   const { data, error } = await supabase
     .from("categories")
     .update(payload)

@@ -9,11 +9,11 @@ import ErrorComponent from "../feature/common/ErrorComponent";
 import LoadingComponent from "../feature/common/LoadingComponent";
 import PageHeader from "../feature/common/PageHeader";
 import TicketListItem from "../feature/tickets/TicketListItem";
-import useTicket from "../hooks/useTickets";
+import useTickets from "../hooks/useTickets";
 import { getPriorityOptions, getStatusOptions } from "../utils/Utils";
 
 function Tickets() {
-  const { data: tickets, isLoading, isError, error } = useTicket();
+  const { data: tickets, isLoading, isError, error } = useTickets();
 
   const statusOptions = useMemo(() => getStatusOptions(), []);
   const priorityOptions = useMemo(() => getPriorityOptions(), []);

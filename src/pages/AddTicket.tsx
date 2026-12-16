@@ -20,7 +20,7 @@ type FormTicketType = Omit<PostableTicket, "customer_id"> & {
   customer_id: string | null;
 };
 
-function AddTickets() {
+function AddTicket() {
   const statusOptions = useMemo(() => getStatusOptions(false), []);
   const priorityOptions = useMemo(() => getPriorityOptions(false), []);
 
@@ -171,4 +171,4 @@ function AddTickets() {
   );
 }
 
-export default AddTickets;
+export default AddTicket;

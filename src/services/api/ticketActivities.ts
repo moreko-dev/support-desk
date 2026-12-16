@@ -1,12 +1,7 @@
 import { supabase } from "../../lib/supabaseClient";
-import type { Database } from "./database.types";
+import type { PostableTicketActivity, TicketActivity } from "../../types/Types";
 
-type TicketActivitiesTable = Database["public"]["Tables"]["ticket_activities"];
-type TicketActivitiesInsert = TicketActivitiesTable["Insert"];
-type TicketActivitiesUpdate = TicketActivitiesTable["Update"];
-export type TicketActivities = TicketActivitiesInsert;
-
-export async function getTicketActivities() {
+export async function getTicketActivities(): Promise<TicketActivity[] | null> {
   const { data, error } = await supabase
     .from("ticket_activities")
     .select("*")
@@ -15,7 +10,9 @@ export async function getTicketActivities() {
   return data;
 }
 
-export async function getTicketActivitiesById(id: string) {
+export async function getTicketActivitiesById(
+  id: string,
+): Promise<TicketActivity | null> {
   const { data, error } = await supabase
     .from("ticket_activities")
     .select("*")
@@ -25,7 +22,9 @@ export async function getTicketActivitiesById(id: string) {
   return data;
 }
 
-export async function createTicketActivities(payload: TicketActivitiesInsert) {
+export async function createTicketActivities(
+  payload: PostableTicketActivity,
+): Promise<TicketActivity> {
   const { data, error } = await supabase
     .from("ticket_activities")
     .insert(payload)
@@ -37,8 +36,8 @@ export async function createTicketActivities(payload: TicketActivitiesInsert) {
 
 export async function updateTicketActivities(
   id: string,
-  payload: TicketActivitiesUpdate,
-) {
+  payload: Partial<PostableTicketActivity>,
+): Promise<TicketActivity> {
   const { data, error } = await supabase
     .from("ticket_activities")
     .update(payload)
