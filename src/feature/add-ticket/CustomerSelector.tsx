@@ -3,7 +3,7 @@ import toast from "react-hot-toast";
 import { LuLoader } from "react-icons/lu";
 import FormRadioGroup from "../../components/forms/FormRadioGroup";
 import Modal from "../../components/Modal";
-import useCustomer from "../../hooks/useCustomer";
+import useCustomers from "../../hooks/useCustomers";
 import ErrorComponent from "../common/ErrorComponent";
 
 interface CustomerSelectorProps {
@@ -19,7 +19,7 @@ function CustomerSelector({
   onChange,
   isOpen,
 }: CustomerSelectorProps) {
-  const { data: customers, isLoading, isError, error } = useCustomer();
+  const { data: customers, isLoading, isError, error } = useCustomers();
   const [selectedCustomer, setSelectedCustomer] = useState<string | null>(
     value,
   );

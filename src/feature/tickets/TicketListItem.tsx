@@ -1,8 +1,9 @@
 import { IoIosDoneAll } from "react-icons/io";
-import { LuPencil, LuPlus, LuTrash2 } from "react-icons/lu";
+import { LuEye, LuPencil, LuPlus, LuTrash2 } from "react-icons/lu";
 import { Link } from "react-router";
 import DangerButton from "../../components/buttons/DangerButton";
 import PrimaryButton from "../../components/buttons/PrimaryButton";
+import RegularButton from "../../components/buttons/RegularButton";
 import Panel from "../../components/Panel";
 import {
   PRIORITY_DOT,
@@ -87,6 +88,11 @@ function TicketListItem({ ticket }: { ticket: ResponsableTicket }) {
         </div>
 
         <div className="flex items-center justify-end gap-2">
+          <Link to={ticket.id} className="flex">
+            <RegularButton className="text-base! p-1!">
+              <LuEye />
+            </RegularButton>
+          </Link>
           <Link to={`${ticket.id}/edit`} className="flex">
             <PrimaryButton className="text-base! p-1!">
               <LuPencil />
