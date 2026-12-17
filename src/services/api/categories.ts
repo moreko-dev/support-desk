@@ -10,7 +10,8 @@ export async function getCategories(): Promise<Category[] | null> {
   return data;
 }
 
-export async function getCategoryById(id: string): Promise<Category | null> {
+export async function getCategoryById(id?: string): Promise<Category | null> {
+  if (!id) return null;
   const { data, error } = await supabase
     .from("categories")
     .select("*")

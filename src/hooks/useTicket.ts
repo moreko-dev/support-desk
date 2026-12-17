@@ -1,9 +1,10 @@
 import { useQuery } from "@tanstack/react-query";
+import { ticketsQueryKeys } from "../data/QueryKeys";
 import { getTicketById } from "../services/api/tickets";
 
-function useTicket(id: string) {
+function useTicket(id?: string) {
   return useQuery({
-    queryKey: ["ticket", id],
+    queryKey: ticketsQueryKeys.single(id),
     queryFn: () => getTicketById(id),
     enabled: !!id,
   });

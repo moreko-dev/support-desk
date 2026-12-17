@@ -1,4 +1,5 @@
 import { useQuery } from "@tanstack/react-query";
+import { commentQueryKeys, ticketsQueryKeys } from "../data/QueryKeys";
 import {
   getCommentById,
   getCommentsByTicketId,
@@ -6,7 +7,7 @@ import {
 
 function useComment(id: string) {
   return useQuery({
-    queryKey: ["comment", id],
+    queryKey: commentQueryKeys.single(id),
     queryFn: () => getCommentById(id),
     enabled: !!id,
   });
@@ -14,7 +15,7 @@ function useComment(id: string) {
 
 export function useCommentByTicketId(ticketId: string) {
   return useQuery({
-    queryKey: ["ticket_comments", ticketId],
+    queryKey: ticketsQueryKeys.comment(ticketId),
     queryFn: () => getCommentsByTicketId(ticketId),
     enabled: !!ticketId,
   });

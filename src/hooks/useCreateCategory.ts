@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { categoryQueryKeys } from "../data/QueryKeys";
 import { createCategory } from "../services/api/categories";
 
 function useCreateCategory() {
@@ -6,7 +7,7 @@ function useCreateCategory() {
   return useMutation({
     mutationFn: createCategory,
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: ["categories"] });
+      queryClient.invalidateQueries({ queryKey: categoryQueryKeys.all });
     },
   });
 }

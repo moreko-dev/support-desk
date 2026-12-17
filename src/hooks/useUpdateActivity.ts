@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { activityQueryKeys } from "../data/QueryKeys";
 import { updateTicketActivities } from "../services/api/ticketActivities";
 import type { PostableTicketActivity } from "../types/Types";
 
@@ -14,10 +15,10 @@ function useUpdateActivity() {
       updateTicketActivities(id, payload),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
-        queryKey: ["activities"],
+        queryKey: activityQueryKeys.all,
       });
       queryClient.invalidateQueries({
-        queryKey: ["activity", variables.id],
+        queryKey: activityQueryKeys.single(variables.id),
       });
     },
   });

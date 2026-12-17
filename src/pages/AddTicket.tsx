@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import { Controller, useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { CgArrowTopLeft } from "react-icons/cg";
-import { LuArrowLeft, LuEye, LuLoader, LuPlus } from "react-icons/lu";
+import { LuArrowLeft, LuEye, LuLoader, LuPencil, LuPlus } from "react-icons/lu";
 import PrimaryButton from "../components/buttons/PrimaryButton";
 import FormButton from "../components/forms/FormButton";
 import FormInput from "../components/forms/FormInput";
@@ -11,8 +11,12 @@ import FormTextarea from "../components/forms/FormTextArea";
 import Panel from "../components/Panel";
 import CategorySelector from "../feature/add-ticket/CategorySelector";
 import CustomerSelector from "../feature/add-ticket/CustomerSelector";
+import ErrorComponent from "../feature/common/ErrorComponent";
 import PageHeader from "../feature/common/PageHeader";
 import { useCreateTicketWithComment } from "../hooks/useCreateTicket";
+import usePage from "../hooks/usePage";
+import useTicket from "../hooks/useTicket";
+import useUpdateTicket from "../hooks/useUpdateTicket";
 import type { PostableTicket } from "../types/Types";
 import { getPriorityOptions, getStatusOptions } from "../utils/Utils";
 
@@ -25,40 +29,103 @@ function AddTicket() {
   const priorityOptions = useMemo(() => getPriorityOptions(false), []);
 
   const {
+    isEditPage,
+    params: { ticketId },
+  } = usePage();
+  const {
+    data: currentTicket,
+    isLoading,
+    isError,
+    error,
+  } = useTicket(ticketId);
+  const {
+    mutateAsync: createTicket,
+    isPending: isCreatePending,
+    isError: isCreateError,
+    error: createError,
+  } = useCreateTicketWithComment();
+  const {
+    mutateAsync: updateTicket,
+    isPending: isUpdatePending,
+    isError: isUpdateError,
+    error: updateError,
+  } = useUpdateTicket(ticketId);
+
+  const {
     control,
     register,
     handleSubmit,
     formState: { errors },
     reset,
   } = useForm<FormTicketType>({
-    defaultValues: { category_id: null, customer_id: null },
+    defaultValues: currentTicket
+      ? {
+          category_id: currentTicket.category_id,
+          customer_id: currentTicket.customer_id,
+          description: currentTicket.description,
+          priority: currentTicket.priority,
+          status: currentTicket.status,
+          title: currentTicket.title,
+        }
+      : { category_id: null, customer_id: null },
   });
-  const { mutateAsync, isPending, isError, error } =
-    useCreateTicketWithComment();
   const [categoryModalShow, setCategoryModalShow] = useState(false);
   const [customerModalShow, setCustomerModalShow] = useState(false);
 
   const handleFormSubmit = async (formData: FormTicketType) => {
-    console.log(formData);
-    await mutateAsync({
-      ticket: { ...formData } as PostableTicket,
-      author: "agent",
-      description: formData.description,
-    });
-    if (isError) {
-      toast.error(error.message);
-      return;
+    if (isEditPage) {
+      if (!ticketId) {
+        toast.error("شناسه‌ی تیکت یافت نشد!");
+        return;
+      }
+      await updateTicket({
+        id: ticketId,
+        payload: { ...formData } as PostableTicket,
+      });
+      if (isUpdateError) {
+        toast.error(updateError.message);
+        return;
+      }
+    } else {
+      await createTicket({
+        ticket: { ...formData } as PostableTicket,
+        author: "agent",
+        description: formData.description,
+      });
+      if (isCreateError) {
+        toast.error(createError.message);
+        return;
+      }
     }
-    toast.success("تیکت با موفقیت ارسال شد!");
-    reset();
+    toast.success(
+      isEditPage ? "تیکت با موفقیت ویرایش شد!" : "تیکت با موفقیت ارسال شد!",
+    );
+    if (!isEditPage) reset();
   };
+
+  if (isEditPage && isLoading) {
+    return (
+      <span className="w-full flex gap-2 items-center justify-center text-sm">
+        <LuLoader className="animate-spin" />
+        در حال بارگزاری...
+      </span>
+    );
+  }
+
+  if (isEditPage && isError) {
+    return <ErrorComponent error={error} />;
+  }
 
   return (
     <div className="flex flex-col gap-2">
       <PageHeader
-        Icon={LuPlus}
-        title="افزودن تیکت جدید"
-        description="از این بخش میتوانید تیکت و درخواست جدید خود را ارسال کنید."
+        Icon={isEditPage ? LuPencil : LuPlus}
+        title={isEditPage ? "ویرایش تیکت" : "افزودن تیکت جدید"}
+        description={
+          isEditPage
+            ? "از این بخش تیکت انتخاب شده را ویرایش کنید."
+            : "از این بخش میتوانید تیکت و درخواست جدید خود را ارسال کنید."
+        }
         defaultAction={{
           Icon: LuEye,
           label: "مشاهده‌ی تیکت‌ها",
@@ -132,10 +199,10 @@ function AddTicket() {
           </div>
           <PrimaryButton
             className="text-base! w-full! flex gap-2 items-center justify-center"
-            disabled={isPending}
+            disabled={isEditPage ? isUpdatePending : isCreatePending}
           >
-            ثبت تیکت
-            {isPending ? (
+            {isEditPage ? "ویرایش تیکت" : "ثبت تیکت"}
+            {(isEditPage ? isUpdatePending : isCreatePending) ? (
               <LuLoader className="animate-spin" />
             ) : (
               <LuArrowLeft />

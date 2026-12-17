@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { ticketsQueryKeys } from "../data/QueryKeys";
 import type { CommentAuthorType } from "../services/api/database.types";
 import { createTicket } from "../services/api/tickets";
 import type { PostableTicket } from "../types/Types";
@@ -16,7 +17,7 @@ function useCreateTicket() {
     mutationFn: createTicket,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["tickets"],
+        queryKey: ticketsQueryKeys.all,
       });
     },
   });

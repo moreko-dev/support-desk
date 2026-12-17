@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router";
 import Panel from "../components/Panel";
 import ErrorComponent from "../feature/common/ErrorComponent";
 import LoadingComponent from "../feature/common/LoadingComponent";
+import TicketActivityLogs from "../feature/single-ticket/TicketActivityLogs";
 import TicketAdditionalInfo from "../feature/single-ticket/TicketAdditionalInfo";
 import TicketCustomer from "../feature/single-ticket/TicketCustomer";
 import TicketDescription from "../feature/single-ticket/TicketDescription";
@@ -49,7 +50,7 @@ function SingleTicketDetails() {
         <TicketDescription ticket={ticket} />
         <TicketCustomer ticket={ticket} />
       </div>
-      <Panel>Activity logs</Panel>
+      <TicketActivityLogs ticketId={ticket.id} />
       <TicketAdditionalInfo ticket={ticket} />
     </div>
   );

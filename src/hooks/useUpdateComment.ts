@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { commentQueryKeys } from "../data/QueryKeys";
 import { updateComment } from "../services/api/comments";
 import type { PostableComment } from "../types/Types";
 
@@ -14,10 +15,10 @@ function useUpdateComment() {
       updateComment(id, payload),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
-        queryKey: ["comments"],
+        queryKey: commentQueryKeys.all,
       });
       queryClient.invalidateQueries({
-        queryKey: ["comment", variables.id],
+        queryKey: commentQueryKeys.single(variables.id),
       });
     },
   });

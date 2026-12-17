@@ -32,7 +32,7 @@ const routes: RouteObject[] = [
                 path: ":ticketId",
                 children: [
                   { index: true, element: <SingleTicketDetails /> },
-                  { path: "edit", element: <>Single ticket edit</> },
+                  { path: "edit", element: <AddTicket /> },
                 ],
               },
             ],
@@ -42,6 +42,10 @@ const routes: RouteObject[] = [
             children: [
               { index: true, element: <Categories /> },
               { path: "new", element: <AddCategory /> },
+              {
+                path: ":categoryId/edit",
+                element: <AddCategory />,
+              },
             ],
           },
           {

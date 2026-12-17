@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { commentQueryKeys, ticketsQueryKeys } from "../data/QueryKeys";
 import { createComment } from "../services/api/comments";
 
 function useCreateComment(ticketId?: string) {
@@ -7,11 +8,11 @@ function useCreateComment(ticketId?: string) {
     mutationFn: createComment,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["comments"],
+        queryKey: commentQueryKeys.all,
       });
       if (ticketId) {
         queryClient.invalidateQueries({
-          queryKey: ["ticket_comments", ticketId],
+          queryKey: ticketsQueryKeys.comment(ticketId),
         });
       }
     },

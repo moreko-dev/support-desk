@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { customerQueryKeys } from "../data/QueryKeys";
 import { deleteCustomer } from "../services/api/customers";
 
 function useDeleteCustomer() {
@@ -7,10 +8,10 @@ function useDeleteCustomer() {
     mutationFn: deleteCustomer,
     onSuccess: (_, id) => {
       queryClient.invalidateQueries({
-        queryKey: ["customers"],
+        queryKey: customerQueryKeys.all,
       });
       queryClient.removeQueries({
-        queryKey: ["customer", id],
+        queryKey: customerQueryKeys.single(id),
       });
     },
   });

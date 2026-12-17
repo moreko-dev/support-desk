@@ -46,7 +46,7 @@ function TicketConversationSender({ ticketId }: { ticketId: string }) {
   };
 
   return (
-    <Panel>
+    <Panel className="border-gray-300! dark:border-gray-700!">
       <form
         className="flex flex-col gap-4"
         onSubmit={handleSubmit(handleFormSubmit)}

@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { ticketsQueryKeys } from "../data/QueryKeys";
 import { deleteTicket } from "../services/api/tickets";
 
 function useDeleteTicket() {
@@ -7,10 +8,10 @@ function useDeleteTicket() {
     mutationFn: deleteTicket,
     onSuccess: (_, id) => {
       queryClient.invalidateQueries({
-        queryKey: ["tickets"],
+        queryKey: ticketsQueryKeys.all,
       });
       queryClient.removeQueries({
-        queryKey: ["ticket", id],
+        queryKey: ticketsQueryKeys.single(id),
       });
     },
   });

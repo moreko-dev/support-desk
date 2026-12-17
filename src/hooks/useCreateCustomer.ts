@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { customerQueryKeys } from "../data/QueryKeys";
 import { createCustomer } from "../services/api/customers";
 
 function useCreateCustomer() {
@@ -7,7 +8,7 @@ function useCreateCustomer() {
     mutationFn: createCustomer,
     onSuccess: () => {
       queryClient.invalidateQueries({
-        queryKey: ["customers"],
+        queryKey: customerQueryKeys.all,
       });
     },
   });

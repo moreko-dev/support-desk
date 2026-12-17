@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { commentQueryKeys } from "../data/QueryKeys";
 import { deleteComment } from "../services/api/comments";
 
 function useDeleteComment() {
@@ -7,10 +8,10 @@ function useDeleteComment() {
     mutationFn: deleteComment,
     onSuccess: (_, id) => {
       queryClient.invalidateQueries({
-        queryKey: ["comments"],
+        queryKey: commentQueryKeys.all,
       });
       queryClient.removeQueries({
-        queryKey: ["comment", id],
+        queryKey: commentQueryKeys.single(id),
       });
     },
   });

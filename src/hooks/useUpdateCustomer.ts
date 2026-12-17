@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { customerQueryKeys } from "../data/QueryKeys";
 import { updateCustomer } from "../services/api/customers";
 import type { PostableCustomer } from "../types/Types";
 
@@ -14,10 +15,10 @@ function useUpdateCustomer() {
       updateCustomer(id, payload),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
-        queryKey: ["customers"],
+        queryKey: customerQueryKeys.all,
       });
       queryClient.invalidateQueries({
-        queryKey: ["customer", variables.id],
+        queryKey: customerQueryKeys.single(variables.id),
       });
     },
   });

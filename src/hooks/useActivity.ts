@@ -1,11 +1,23 @@
 import { useQuery } from "@tanstack/react-query";
-import { getTicketActivitiesById } from "../services/api/ticketActivities";
+import { activityQueryKeys, ticketsQueryKeys } from "../data/QueryKeys";
+import {
+  getTicketActivitiesById,
+  getTicketActivitiesByTicketId,
+} from "../services/api/ticketActivities";
 
 function useActivity(id: string) {
   return useQuery({
-    queryKey: ["activity", id],
+    queryKey: activityQueryKeys.single(id),
     queryFn: () => getTicketActivitiesById(id),
     enabled: !!id,
+  });
+}
+
+export function useActivityByTicketId(ticketId: string) {
+  return useQuery({
+    queryKey: ticketsQueryKeys.activity(ticketId),
+    queryFn: () => getTicketActivitiesByTicketId(ticketId),
+    enabled: !!ticketId,
   });
 }
 

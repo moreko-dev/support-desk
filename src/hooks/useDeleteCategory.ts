@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { categoryQueryKeys } from "../data/QueryKeys";
 import { deleteCategory } from "../services/api/categories";
 
 function useDeletetCategory() {
@@ -7,10 +8,10 @@ function useDeletetCategory() {
     mutationFn: deleteCategory,
     onSuccess: (_, id) => {
       queryClient.invalidateQueries({
-        queryKey: ["categories"],
+        queryKey: categoryQueryKeys.all,
       });
       queryClient.removeQueries({
-        queryKey: ["category", id],
+        queryKey: categoryQueryKeys.single(id),
       });
     },
   });

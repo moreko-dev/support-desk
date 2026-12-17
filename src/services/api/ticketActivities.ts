@@ -22,6 +22,18 @@ export async function getTicketActivitiesById(
   return data;
 }
 
+export async function getTicketActivitiesByTicketId(
+  ticketId: string,
+): Promise<TicketActivity[] | null> {
+  const { data, error } = await supabase
+    .from("ticket_activities")
+    .select("*")
+    .eq("ticket_id", ticketId)
+    .order("created_at", { ascending: false });
+  if (error) throw error;
+  return data;
+}
+
 export async function createTicketActivities(
   payload: PostableTicketActivity,
 ): Promise<TicketActivity> {

@@ -1,39 +1,99 @@
+import { useEffect } from "react";
 import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
-import { LuEye, LuLoader, LuPlus } from "react-icons/lu";
+import { LuEye, LuLoader, LuPencil, LuPlus } from "react-icons/lu";
 import PrimaryButton from "../components/buttons/PrimaryButton";
 import FormInput from "../components/forms/FormInput";
 import FormTextarea from "../components/forms/FormTextArea";
 import Panel from "../components/Panel";
+import ErrorComponent from "../feature/common/ErrorComponent";
 import PageHeader from "../feature/common/PageHeader";
+import useCategory from "../hooks/useCategory";
 import useCreateCategory from "../hooks/useCreateCategory";
+import usePage from "../hooks/usePage";
+import useUpdateCategory from "../hooks/useUpdateCategory";
 import type { PostableCategory } from "../types/Types";
 
 function AddCategory() {
+  const {
+    isEditPage,
+    params: { categoryId },
+  } = usePage();
+  const {
+    data: currentCategory,
+    isLoading,
+    isError,
+    error,
+  } = useCategory(categoryId);
+  const { mutateAsync: createCategory, isPending: isCreatePending } =
+    useCreateCategory();
+  const { mutateAsync: updateCategory, isPending: isUpdatePending } =
+    useUpdateCategory();
   const {
     reset,
     register,
     handleSubmit,
     formState: { errors },
-  } = useForm<PostableCategory>();
-  const { mutateAsync, isPending, isError, error } = useCreateCategory();
+  } = useForm<PostableCategory>({
+    defaultValues: { description: "", name: "" },
+  });
+
+  useEffect(() => {
+    if (currentCategory) {
+      reset({
+        description: currentCategory.description,
+        name: currentCategory.name,
+      });
+    }
+  }, [currentCategory, reset]);
 
   const handleFormSubmit = async (data: PostableCategory) => {
-    await mutateAsync({ ...data });
-    if (isError) {
-      toast.error(error.message);
-      return;
+    try {
+      if (isEditPage) {
+        if (!categoryId) {
+          toast.error("شناسه‌ی دسته‌بندی یافت نشد!");
+          return;
+        }
+        await updateCategory({ id: categoryId, payload: { ...data } });
+      } else {
+        await createCategory({ ...data });
+      }
+      toast.success(
+        isEditPage
+          ? "دسته‌بندی با موفقیت ویرایش شد!"
+          : "دسته‌بندی با موفقیت اضافه شد!",
+      );
+      if (!isEditPage) reset();
+    } catch (error) {
+      toast.error(
+        error instanceof Error ? error.message : "خطایی رخ داده است.",
+      );
     }
-    toast.success("دسته‌بندی با موفقیت اضافه شد!");
-    reset();
   };
+
+  if (isEditPage && isLoading) {
+    return (
+      <span className="w-full flex gap-2 items-center justify-center text-sm">
+        <LuLoader className="animate-spin" />
+        در حال بارگزاری...
+      </span>
+    );
+  }
+
+  if (isEditPage && isError) {
+    return <ErrorComponent error={error} />;
+  }
 
   return (
     <div className="flex flex-col gap-2">
       <PageHeader
-        Icon={LuPlus}
-        title="افزودن دسته‌بندی جدید"
-        description="در این بخش میتوانید دسته‌بندی جدید برای درخواست‌های خود ثبت کنید."
+        Icon={isEditPage ? LuPencil : LuPlus}
+        title={isEditPage ? "ویرایش دسته‌بندی" : "افزودن دسته‌بندی جدید"}
+        description={
+          isEditPage
+            ? "شما میتوانید در این بخش دسته‌بندی انتخاب شده را ویرایش کنید."
+            : "در این بخش میتوانید دسته‌بندی جدید برای درخواست‌های خود ثبت کنید."
+        }
         defaultAction={{
           Icon: LuEye,
           label: "مشاهده‌ی دسته‌بندی‌ها",
@@ -64,10 +124,14 @@ function AddCategory() {
           />
           <PrimaryButton
             className="text-base! w-full! flex gap-2 items-center justify-center"
-            disabled={isPending}
+            disabled={isEditPage ? isUpdatePending : isCreatePending}
           >
-            {isPending ? <LuLoader className="animate-spin" /> : <LuPlus />}
-            افزودن دسته‌بندی
+            {(isEditPage ? isUpdatePending : isCreatePending) ? (
+              <LuLoader className="animate-spin" />
+            ) : (
+              <>{isEditPage ? <LuPencil /> : <LuPlus />}</>
+            )}
+            {isEditPage ? "ویرایش دسته‌بندی" : "افزودن دسته‌بندی"}
           </PrimaryButton>
         </form>
       </Panel>

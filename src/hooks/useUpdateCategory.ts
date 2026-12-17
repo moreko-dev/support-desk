@@ -1,4 +1,5 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
+import { categoryQueryKeys } from "../data/QueryKeys";
 import { updateCategory } from "../services/api/categories";
 import type { PostableCategory } from "../types/Types";
 
@@ -14,10 +15,10 @@ function useUpdateCategory() {
       updateCategory(id, payload),
     onSuccess: (_, variables) => {
       queryClient.invalidateQueries({
-        queryKey: ["categories"],
+        queryKey: categoryQueryKeys.all,
       });
       queryClient.invalidateQueries({
-        queryKey: ["category", variables.id],
+        queryKey: categoryQueryKeys.single(variables.id),
       });
     },
   });
