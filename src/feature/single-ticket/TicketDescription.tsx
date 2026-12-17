@@ -29,7 +29,7 @@ function TicketDescription({ ticket }: { ticket: ResponsableTicket }) {
           </span>
         </div>
       </div>
-      <TicketConversation />
+      <TicketConversation ticket={ticket} />
     </Panel>
   );
 }

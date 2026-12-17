@@ -11,6 +11,8 @@ export type ActivityActionType =
 
 export type CommentType = "reply" | "internal_note";
 
+export type CommentAuthorType = "agent" | "customer";
+
 export type Json =
   | string
   | number
@@ -76,7 +78,7 @@ export type Database = {
       };
       comments: {
         Row: {
-          author_type: string;
+          author_type: CommentAuthorType;
           content: string;
           created_at: string;
           id: string;

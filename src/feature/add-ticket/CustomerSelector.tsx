@@ -62,9 +62,8 @@ function CustomerSelector({
           <form className="max-h-100 overflow-y-auto bg-gray-100 dark:bg-gray-900 border border-gray-200 dark:border-gray-800 rounded p-4">
             <FormRadioGroup
               labelKey="customer"
-              label=""
               name="customer"
-              options={customers.toReversed().map((customer) => ({
+              options={customers.map((customer) => ({
                 key: customer.id,
                 label: customer.name,
               }))}

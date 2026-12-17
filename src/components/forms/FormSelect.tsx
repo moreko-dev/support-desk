@@ -10,7 +10,7 @@ export type SelectOptionType = {
 type FormSelectProps = {
   isRequired?: boolean;
   labelKey: string;
-  label: string;
+  label?: string;
   error?: string;
   direction?: "col" | "row";
   options?: SelectOptionType[];
@@ -28,10 +28,12 @@ function FormSelect({
   const { className, ...moreProps } = rest;
   return (
     <FormWrapper direction={direction}>
-      <label htmlFor={labelKey} className="select-none flex gap-1">
-        {label}
-        {isRequired && <span className="text-red-500">*</span>}
-      </label>
+      {label && (
+        <label htmlFor={labelKey} className="select-none flex gap-1">
+          {label}
+          {isRequired && <span className="text-red-500">*</span>}
+        </label>
+      )}
       <select
         id={labelKey}
         className={`outline-none px-2 py-1 bg-gray-200 dark:bg-gray-800 not-dark:shadow border border-transparent dark:border-gray-700 rounded transition-colors duration-200 focus:border-amber-500 ${className}`}

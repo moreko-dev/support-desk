@@ -5,7 +5,7 @@ import FormWrapper from "./FormWrapper";
 type FormButtonProps = {
   isRequired?: boolean;
   labelKey: string;
-  label: string;
+  label?: string;
   error?: string;
   value?: string;
 } & Omit<ComponentProps<"button">, "id" | "required" | "value">;
@@ -22,11 +22,13 @@ function FormButton({
   return (
     <FormWrapper>
       <div className="flex gap-2 items-center justify-between">
-        <label htmlFor={labelKey} className="select-none flex gap-1">
-          {label}
-          {isRequired && <span className="text-red-500">*</span>}
-          {value && <span className="text-amber-500">({value})</span>}
-        </label>
+        {label && (
+          <label htmlFor={labelKey} className="select-none flex gap-1">
+            {label}
+            {isRequired && <span className="text-red-500">*</span>}
+            {value && <span className="text-amber-500">({value})</span>}
+          </label>
+        )}
         <button
           type="button"
           id={labelKey}

@@ -5,7 +5,7 @@ import FormWrapper from "./FormWrapper";
 type FormInputProps = {
   isRequired?: boolean;
   labelKey: string;
-  label: string;
+  label?: string;
   error?: string;
   direction?: "col" | "row";
 } & Omit<ComponentProps<"input">, "id">;
@@ -21,10 +21,12 @@ function FormInput({
   const { className, ...moreProps } = rest;
   return (
     <FormWrapper direction={direction}>
-      <label htmlFor={labelKey} className="select-none flex gap-1">
-        {label}
-        {isRequired && <span className="text-red-500">*</span>}
-      </label>
+      {label && (
+        <label htmlFor={labelKey} className="select-none flex gap-1">
+          {label}
+          {isRequired && <span className="text-red-500">*</span>}
+        </label>
+      )}
       <input
         type="text"
         id={labelKey}

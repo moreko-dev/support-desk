@@ -20,6 +20,18 @@ export async function getCommentById(id: string): Promise<Comment | null> {
   return data;
 }
 
+export async function getCommentsByTicketId(
+  ticketId: string,
+): Promise<Comment[] | null> {
+  const { data, error } = await supabase
+    .from("comments")
+    .select("*")
+    .eq("ticket_id", ticketId)
+    .order("created_at", { ascending: true });
+  if (error) throw error;
+  return data;
+}
+
 export async function createComment(
   payload: PostableComment,
 ): Promise<Comment> {

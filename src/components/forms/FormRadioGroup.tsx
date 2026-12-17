@@ -11,7 +11,7 @@ type FormRadioGroupProps = {
   name: string;
   isRequired?: boolean;
   labelKey: string;
-  label: string;
+  label?: string;
   error?: string;
   direction?: "col" | "row";
   options: RadioOptionType[];
@@ -32,10 +32,12 @@ function FormRadioGroup({
 }: FormRadioGroupProps) {
   return (
     <FormWrapper direction={direction}>
-      <label htmlFor={labelKey} className="select-none flex gap-1">
-        {label}
-        {isRequired && <span className="text-red-500">*</span>}
-      </label>
+      {label && (
+        <label htmlFor={labelKey} className="select-none flex gap-1">
+          {label}
+          {isRequired && <span className="text-red-500">*</span>}
+        </label>
+      )}
       <div className="flex gap-2 flex-col">
         {options.map((option) => (
           <div

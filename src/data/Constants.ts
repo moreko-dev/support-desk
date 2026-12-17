@@ -1,4 +1,6 @@
 import type {
+  CommentAuthorType,
+  CommentType,
   TicketPriorityType,
   TicketStatusType,
 } from "../services/api/database.types";
@@ -25,4 +27,14 @@ export const STATUS_DOT: Record<string, string> = {
   open: "bg-blue-500",
   pending: "bg-amber-500",
   resolved: "bg-green-500",
+};
+
+export const commentTypes: Record<CommentType, string> = {
+  internal_note: "یادداشت",
+  reply: "پیام",
+};
+
+export const authorTypes: Record<CommentAuthorType, string> = {
+  agent: "پشتیبان",
+  customer: "مشتری",
 };

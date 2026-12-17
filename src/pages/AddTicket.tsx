@@ -12,7 +12,7 @@ import Panel from "../components/Panel";
 import CategorySelector from "../feature/add-ticket/CategorySelector";
 import CustomerSelector from "../feature/add-ticket/CustomerSelector";
 import PageHeader from "../feature/common/PageHeader";
-import useCreateTicket from "../hooks/useCreateTicket";
+import { useCreateTicketWithComment } from "../hooks/useCreateTicket";
 import type { PostableTicket } from "../types/Types";
 import { getPriorityOptions, getStatusOptions } from "../utils/Utils";
 
@@ -33,12 +33,18 @@ function AddTicket() {
   } = useForm<FormTicketType>({
     defaultValues: { category_id: null, customer_id: null },
   });
-  const { mutateAsync, isPending, isError, error } = useCreateTicket();
+  const { mutateAsync, isPending, isError, error } =
+    useCreateTicketWithComment();
   const [categoryModalShow, setCategoryModalShow] = useState(false);
   const [customerModalShow, setCustomerModalShow] = useState(false);
 
   const handleFormSubmit = async (formData: FormTicketType) => {
-    await mutateAsync({ ...formData } as PostableTicket);
+    console.log(formData);
+    await mutateAsync({
+      ticket: { ...formData } as PostableTicket,
+      author: "agent",
+      description: formData.description,
+    });
     if (isError) {
       toast.error(error.message);
       return;
@@ -152,7 +158,7 @@ function AddTicket() {
           )}
         />
         <Controller
-          name="category_id"
+          name="customer_id"
           control={control}
           rules={{
             required: "انتخاب مشتری الزامی است!",
