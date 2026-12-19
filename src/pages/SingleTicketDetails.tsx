@@ -45,7 +45,7 @@ function SingleTicketDetails() {
   return (
     <div className="flex flex-col gap-2">
       <TicketHeader ticket={ticket} />
-      <div className="grid grid-cols-[1fr_300px] gap-2">
+      <div className="grid grid-rows-[auto_auto] md:grid-cols-[1fr_300px] md:grid-rows-1 gap-2">
         <TicketDescription ticket={ticket} />
         <TicketCustomer ticket={ticket} />
       </div>

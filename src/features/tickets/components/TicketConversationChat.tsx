@@ -27,7 +27,7 @@ function SingleConversationChat({ comment }: { comment: Comment }) {
 
   return (
     <div
-      className={`p-2 rounded-lg max-w-100 w-full ${COMMENT_TYPE_CN[comment.author_type]}`}
+      className={`p-2 rounded-lg max-w-75 md:max-w-100 w-full ${COMMENT_TYPE_CN[comment.author_type]}`}
     >
       <span className="block text-gray-700 dark:text-gray-300 text-xs mb-1">
         {commentTypes[comment.type]} از {authorTypes[comment.author_type]}

@@ -45,8 +45,8 @@ function TicketHeader({ ticket }: { ticket: ResponsableTicket }) {
   };
 
   return (
-    <Panel className="flex justify-between items-center">
-      <div className="flex gap-4 flex-col">
+    <Panel className="flex justify-between items-center gap-4">
+      <div className="flex gap-4 flex-col flex-1">
         <h2 className="font-bold text-2xl">{ticket.title}</h2>
         <div className="flex gap-2">
           <Badge

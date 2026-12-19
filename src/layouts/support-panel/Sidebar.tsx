@@ -1,10 +1,8 @@
 import type { IconType } from "react-icons";
 import { BiCategory } from "react-icons/bi";
 import {
-  LuActivity,
   LuLayoutDashboard,
   LuPlus,
-  LuSettings,
   LuTickets,
   LuUsers,
   LuX,
@@ -76,20 +74,6 @@ const sidebarLinks: SidebarLinksType[] = [
       { Icon: LuUsers, label: "همه‌ی مشتریان", to: "/customers", end: true },
     ],
   },
-  {
-    title: "فعالیت‌ها",
-    links: [{ Icon: LuActivity, label: "همه‌ی فعالیت‌ها", to: "/activities" }],
-  },
-  {
-    title: "سایر",
-    links: [
-      {
-        Icon: LuSettings,
-        label: "تنظیمات",
-        to: "/settings",
-      },
-    ],
-  },
 ];
 
 function Sidebar({
@@ -125,7 +109,7 @@ function Sidebar({
               </span>
               <div className="ps-2 flex flex-col gap-2">
                 {links.map((item, index) => (
-                  <SidebarItem key={index} {...item} />
+                  <SidebarItem key={index} hideMenu={hideMenu} {...item} />
                 ))}
               </div>
             </div>
@@ -136,7 +120,13 @@ function Sidebar({
   );
 }
 
-function SidebarItem({ Icon, label, to, end }: SidebarLinkType) {
+function SidebarItem({
+  Icon,
+  label,
+  to,
+  end,
+  hideMenu,
+}: SidebarLinkType & { hideMenu?: () => void }) {
   return (
     <NavLink
       to={to}
@@ -144,6 +134,7 @@ function SidebarItem({ Icon, label, to, end }: SidebarLinkType) {
         `${isActive ? "pointer-events-none [&>*:first-child]:bg-gray-200/50! [&>*:first-child]:dark:bg-gray-800/50! [&>*:first-child>*]:-translate-x-1 [&>*:first-child>*]:text-amber-600! [&>*:first-child>*]:dark:text-amber-400!" : ""}`
       }
       {...(end && { end: true })}
+      {...(hideMenu && { onClick: hideMenu })}
     >
       <SidebarLinkButton className="flex gap-2 items-center w-full py-1!">
         <Icon />
