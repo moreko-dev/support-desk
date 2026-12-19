@@ -1,10 +1,10 @@
 import { LuPlus, LuUsers } from "react-icons/lu";
-import Panel from "../components/Panel";
-import ErrorComponent from "../feature/common/ErrorComponent";
-import LoadingComponent from "../feature/common/LoadingComponent";
-import PageHeader from "../feature/common/PageHeader";
-import CustomerListItem from "../feature/customers/CustomerListItem";
-import useCustomers from "../hooks/useCustomers";
+import ErrorComponent from "../components/shared/ErrorComponent";
+import LoadingComponent from "../components/shared/LoadingComponent";
+import PageHeader from "../components/shared/PageHeader";
+import Panel from "../components/ui/Panel";
+import CustomerListItem from "../features/customers/components/CustomerListItem";
+import useCustomers from "../features/customers/hooks/useCustomers";
 
 function Customers() {
   const { data: customers, isLoading, isError, error } = useCustomers();
@@ -36,9 +36,13 @@ function Customers() {
             </span>
           </Panel>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
+          <div className="flex flex-col gap-1">
             {customers.map((customer, index) => (
-              <CustomerListItem key={customer.id} customer={customer} index={index} />
+              <CustomerListItem
+                key={customer.id}
+                customer={customer}
+                index={index}
+              />
             ))}
           </div>
         )}

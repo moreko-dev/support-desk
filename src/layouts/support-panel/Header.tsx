@@ -1,13 +1,15 @@
 import { Activity, useState } from "react";
 import { LuLoader, LuLogOut, LuMenu, LuMoon, LuSun } from "react-icons/lu";
 import { useNavigate } from "react-router";
-import Modal from "../../components/Modal";
-import Panel from "../../components/Panel";
-import DangerButton from "../../components/buttons/DangerButton";
-import PrimaryButton from "../../components/buttons/PrimaryButton";
-import RegularButton from "../../components/buttons/RegularButton";
-import useAuth from "../../hooks/useAuth";
-import useTheme from "../../hooks/useTheme";
+import useAuth from "../../app/providers/auth/useAuth";
+import useTheme from "../../app/providers/theme/useTheme";
+import {
+  DangerButton,
+  PrimaryButton,
+  RegularButton,
+} from "../../components/ui/Buttons";
+import Modal from "../../components/ui/Modal";
+import Panel from "../../components/ui/Panel";
 import Sidebar from "./Sidebar";
 
 function Header() {

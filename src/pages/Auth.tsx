@@ -2,11 +2,10 @@ import { useForm } from "react-hook-form";
 import toast from "react-hot-toast";
 import { LuLoader } from "react-icons/lu";
 import { useNavigate } from "react-router";
-import FormInput from "../components/forms/FormInput";
-import FormPassword from "../components/forms/FormPassword";
-import useAuth from "../hooks/useAuth";
-import { getAuthErrorMessage } from "../lib/supabaseErrors";
-import { signIn } from "../services/api/auth";
+import useAuth from "../app/providers/auth/useAuth";
+import { FormInput, FormPassword } from "../components/ui/Forms";
+import { signIn } from "../features/auth/services/auth.service";
+import { getAuthErrorMessage } from "../lib/supabase/supabaseErrors";
 
 type AuthFormType = {
   email: string;

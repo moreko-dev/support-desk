@@ -1,11 +1,11 @@
 import { BiCategory } from "react-icons/bi";
 import { LuPlus } from "react-icons/lu";
-import Panel from "../components/Panel";
-import CategoryListItem from "../feature/categories/CategoryListItem";
-import ErrorComponent from "../feature/common/ErrorComponent";
-import LoadingComponent from "../feature/common/LoadingComponent";
-import PageHeader from "../feature/common/PageHeader";
-import useCategories from "../hooks/useCategories";
+import ErrorComponent from "../components/shared/ErrorComponent";
+import LoadingComponent from "../components/shared/LoadingComponent";
+import PageHeader from "../components/shared/PageHeader";
+import Panel from "../components/ui/Panel";
+import CategoryListItem from "../features/categories/components/CategoryListItem";
+import useCategories from "../features/categories/hooks/useCategories";
 
 function Categories() {
   const { data: categories, isLoading, isError, error } = useCategories();
@@ -38,7 +38,7 @@ function Categories() {
             </span>
           </Panel>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-1">
+          <div className="flex flex-col gap-1">
             {categories.map((category, index) => (
               <CategoryListItem
                 key={category.id}

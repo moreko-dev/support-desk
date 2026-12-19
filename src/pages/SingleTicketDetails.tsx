@@ -1,12 +1,12 @@
 import { Link, useParams } from "react-router";
-import Panel from "../components/Panel";
-import ErrorComponent from "../feature/common/ErrorComponent";
-import LoadingComponent from "../feature/common/LoadingComponent";
-import TicketActivityLogs from "../feature/single-ticket/TicketActivityLogs";
-import TicketCustomer from "../feature/single-ticket/TicketCustomer";
-import TicketDescription from "../feature/single-ticket/TicketDescription";
-import TicketHeader from "../feature/single-ticket/TicketHeader";
-import useTicket from "../hooks/useTicket";
+import ErrorComponent from "../components/shared/ErrorComponent";
+import LoadingComponent from "../components/shared/LoadingComponent";
+import Panel from "../components/ui/Panel";
+import TicketActivityLogs from "../features/tickets/components/TicketActivityLogs";
+import TicketCustomer from "../features/tickets/components/TicketCustomer";
+import TicketDescription from "../features/tickets/components/TicketDescription";
+import TicketHeader from "../features/tickets/components/TicketHeader";
+import useTicket from "../features/tickets/hooks/useTicket";
 
 function SingleTicketDetails() {
   const { ticketId } = useParams();

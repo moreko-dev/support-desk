@@ -1,10 +1,10 @@
 import { LuPlus, LuTickets } from "react-icons/lu";
-import Panel from "../components/Panel";
-import ErrorComponent from "../feature/common/ErrorComponent";
-import LoadingComponent from "../feature/common/LoadingComponent";
-import PageHeader from "../feature/common/PageHeader";
-import TicketListItem from "../feature/tickets/TicketListItem";
-import useTickets from "../hooks/useTickets";
+import ErrorComponent from "../components/shared/ErrorComponent";
+import LoadingComponent from "../components/shared/LoadingComponent";
+import PageHeader from "../components/shared/PageHeader";
+import Panel from "../components/ui/Panel";
+import TicketListItem from "../features/tickets/components/TicketListItem";
+import useTickets from "../features/tickets/hooks/useTickets";
 
 function Tickets() {
   const { data: tickets, isLoading, isError, error } = useTickets();

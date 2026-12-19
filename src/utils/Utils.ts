@@ -1,9 +1,9 @@
-import type { SelectOptionType } from "../components/forms/FormSelect";
-import { ticketPriorities, ticketStatuses } from "../data/Constants";
+import { ticketPriorities, ticketStatuses } from "../constants/Constants";
 import type {
   TicketPriorityType,
   TicketStatusType,
-} from "../services/api/database.types";
+} from "../lib/supabase/database.types";
+import type { SelectOptionType } from "../types/global.types";
 
 export function getStatusOptions(all: boolean = true): SelectOptionType[] {
   const options = Object.keys(ticketStatuses).map((s) => ({

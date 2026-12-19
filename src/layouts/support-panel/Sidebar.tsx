@@ -10,9 +10,8 @@ import {
   LuX,
 } from "react-icons/lu";
 import { NavLink } from "react-router";
-import Panel from "../../components/Panel";
-import GhostButton from "../../components/buttons/GhostButton";
-import SidebarLink from "../../components/buttons/SidebarLink";
+import { GhostButton, SidebarLinkButton } from "../../components/ui/Buttons";
+import Panel from "../../components/ui/Panel";
 
 type SidebarLinkType = {
   Icon: IconType;
@@ -146,10 +145,10 @@ function SidebarItem({ Icon, label, to, end }: SidebarLinkType) {
       }
       {...(end && { end: true })}
     >
-      <SidebarLink className="flex gap-2 items-center w-full py-1!">
+      <SidebarLinkButton className="flex gap-2 items-center w-full py-1!">
         <Icon />
         <span>{label}</span>
-      </SidebarLink>
+      </SidebarLinkButton>
     </NavLink>
   );
 }
