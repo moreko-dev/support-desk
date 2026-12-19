@@ -20,7 +20,7 @@ function TicketActivityLogs({ ticketId }: { ticketId: string }) {
       <h3 className="text-lg font-bold border-b border-gray-200 dark:border-gray-800 pb-2 mb-4">
         تاریخچه‌ی تغییرات تیکت
       </h3>
-      <div>
+      <div className="w-full max-h-100 overflow-x-auto">
         {isLoading ? (
           <span className="w-full flex gap-2 items-center justify-center text-sm">
             <LuLoader className="animate-spin" />

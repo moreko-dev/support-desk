@@ -3,6 +3,7 @@ import Panel from "../../components/Panel";
 import type { ResponsableTicket } from "../../types/Types";
 import { copy2Clipboard } from "../../utils/Utils";
 import CopiableField from "../common/CopiableField";
+import TicketAdditionalInfo from "./TicketAdditionalInfo";
 
 function TicketCustomer({ ticket }: { ticket: ResponsableTicket }) {
   const email = ticket.customer.email;
@@ -19,13 +20,16 @@ function TicketCustomer({ ticket }: { ticket: ResponsableTicket }) {
   };
 
   return (
-    <Panel>
-      <h3 className="text-lg font-bold border-b border-gray-200 dark:border-gray-800 pb-2 mb-2">
-        اطلاعات مشتری
-      </h3>
-      <span className="inline-block mb-2">{ticket.customer.name}</span>
-      <CopiableField value={email} copyCallback={copyEmail} />
-      <CopiableField value={phone} copyCallback={copyPhone} />
+    <Panel className="flex flex-col gap-4">
+      <div>
+        <h3 className="text-lg font-bold border-b border-gray-200 dark:border-gray-800 pb-2 mb-2">
+          اطلاعات مشتری
+        </h3>
+        <span className="inline-block mb-2">{ticket.customer.name}</span>
+        <CopiableField value={email} copyCallback={copyEmail} />
+        <CopiableField value={phone} copyCallback={copyPhone} />
+      </div>
+      <TicketAdditionalInfo ticket={ticket} />
     </Panel>
   );
 }

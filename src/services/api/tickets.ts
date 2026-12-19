@@ -53,7 +53,14 @@ export async function updateTicket(
   if (!oldTicket) throw new Error("Ticket not found!");
   const { data, error } = await supabase
     .from("tickets")
-    .update(payload)
+    .update({
+      ...payload,
+      ...(payload.status === "resolved"
+        ? {
+            resolved_at: new Date().toISOString(),
+          }
+        : { resolved_at: null }),
+    })
     .eq("id", id)
     .select(selectQuery)
     .single();
