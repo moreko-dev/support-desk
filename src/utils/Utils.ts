@@ -19,6 +19,10 @@ export function debounce<T extends (...args: any[]) => void>(
   };
 }
 
+export function toFA(value: number) {
+  return value.toLocaleString("fa");
+}
+
 export function getStatusOptions(all: boolean = true): SelectOptionType[] {
   const options = Object.keys(ticketStatuses).map((s) => ({
     label: ticketStatuses[s as TicketStatusType],

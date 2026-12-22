@@ -11,7 +11,11 @@ import {
 import Modal from "../../../components/ui/Modal";
 import Panel from "../../../components/ui/Panel";
 import type { Customer } from "../../../types/api.types";
-import { convertDate2Persian, copy2Clipboard } from "../../../utils/Utils";
+import {
+  convertDate2Persian,
+  copy2Clipboard,
+  toFA,
+} from "../../../utils/Utils";
 import useDeleteCustomer from "../hooks/useDeleteCustomer";
 
 function CustomerListItem({
@@ -21,7 +25,7 @@ function CustomerListItem({
   customer: Customer;
   index: number;
 }) {
-  const normalizedIndex = (index + 1).toLocaleString("fa");
+  const normalizedIndex = toFA(index + 1);
   const normalizedCreatedAt = convertDate2Persian(customer.created_at, true);
   const normalizedPhone = customer.phone ?? "ثبت نشده";
 

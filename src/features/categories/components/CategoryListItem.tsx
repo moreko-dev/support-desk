@@ -11,7 +11,11 @@ import {
 import Modal from "../../../components/ui/Modal";
 import Panel from "../../../components/ui/Panel";
 import type { Category } from "../../../types/api.types";
-import { convertDate2Persian, copy2Clipboard } from "../../../utils/Utils";
+import {
+  convertDate2Persian,
+  copy2Clipboard,
+  toFA,
+} from "../../../utils/Utils";
 import useDeletetCategory from "../hooks/useDeleteCategory";
 
 function CategoryListItem({
@@ -21,7 +25,7 @@ function CategoryListItem({
   category: Category;
   index: number;
 }) {
-  const normalizedIndex = (index + 1).toLocaleString("fa");
+  const normalizedIndex = toFA(index + 1);
   const normalizedCreateAt = convertDate2Persian(category.created_at, true);
 
   const [deleteModalShow, setDeleteModalShow] = useState(false);

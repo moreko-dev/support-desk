@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   Controller,
   FormProvider,
@@ -57,9 +57,15 @@ function TicketsPageFilter({
   });
   const filters = useWatch({ control: methods.control });
   const [mobileFilterPanelShow, setMobileFilterPanelShow] = useState(false);
+  const filtersKey = JSON.stringify(filters);
+  const prevFiltersRef = useRef(filtersKey);
 
   useEffect(() => {
+    if (prevFiltersRef.current === filtersKey) return;
+
     const timeout = setTimeout(() => {
+      prevFiltersRef.current = filtersKey;
+
       setSearchParams((prev) => {
         const params = new URLSearchParams(prev);
         Object.entries(filters).forEach(([key, value]) => {
@@ -69,11 +75,12 @@ function TicketsPageFilter({
             params.set(key, value as string);
           }
         });
+        params.set("page", "1");
         return params;
       });
     }, 500);
     return () => clearTimeout(timeout);
-  }, [filters, setSearchParams]);
+  }, [filtersKey, filters, setSearchParams]);
 
   return (
     <Panel>

@@ -1,13 +1,46 @@
 import { supabase } from "../../../lib/supabase/supabaseClient";
 import type { Customer, PostableCustomer } from "../../../types/api.types";
 
-export async function getCustomers(): Promise<Customer[] | null> {
-  const { data, error } = await supabase
+export type GetCustomerProps = {
+  search?: string;
+  searchBy?: Exclude<keyof Customer, "created_at" | "id">;
+  undefinedPhone?: boolean;
+  page?: number;
+};
+
+const PAGE_COUNT = 10;
+
+export async function getCustomers({
+  search,
+  searchBy = "name",
+  undefinedPhone,
+  page = 1,
+}: GetCustomerProps): Promise<{
+  data: Customer[];
+  totalCount: number | null;
+  totalPages: number | null;
+  currentPage: number | null;
+} | null> {
+  const from = (page - 1) * PAGE_COUNT;
+  const to = from + PAGE_COUNT - 1;
+
+  let query = supabase
     .from("customers")
-    .select("*")
+    .select("*", { count: "exact" })
     .order("created_at", { ascending: false });
+
+  if (search) query = query.ilike(searchBy as keyof Customer, `%${search}%`);
+  if (undefinedPhone === true) query = query.is("phone", null);
+  query = query.range(from, to);
+
+  const { data, error, count } = await query;
   if (error) throw error;
-  return data;
+  return {
+    data,
+    totalCount: count,
+    totalPages: count ? Math.ceil(count / PAGE_COUNT) : null,
+    currentPage: page,
+  };
 }
 
 export async function getCustomerById(id?: string): Promise<Customer | null> {

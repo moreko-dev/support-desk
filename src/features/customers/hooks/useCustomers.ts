@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { customerQueryKeys } from "../queryKeys";
-import { getCustomers } from "../services/customers";
+import { getCustomers, type GetCustomerProps } from "../services/customers";
 
-function useCustomers() {
+function useCustomers(filters: GetCustomerProps) {
   return useQuery({
-    queryKey: customerQueryKeys.all,
-    queryFn: getCustomers,
+    queryKey: customerQueryKeys.withFilter(filters),
+    queryFn: () => getCustomers(filters),
   });
 }
 

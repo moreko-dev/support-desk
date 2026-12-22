@@ -31,6 +31,9 @@ type FormButtonProps = FormElementProps & { value?: string } & Omit<
 
 type FormInputProps = FormElementProps & Omit<ComponentProps<"input">, "id">;
 
+type FormCheckboxProps = FormElementProps &
+  Omit<ComponentProps<"input">, "id" | "type">;
+
 type FormPasswordProps = FormInputProps;
 
 type FormRadioGroupProps = FormElementProps & {
@@ -127,6 +130,35 @@ export function FormInput({
         className={`outline-none px-2 py-1 bg-gray-200 dark:bg-gray-800 not-dark:shadow border border-transparent dark:border-gray-700 rounded transition-colors duration-200 focus:border-amber-500 ${className}`}
         {...moreProps}
       />
+      {error && <FormError message={error} />}
+    </FormWrapper>
+  );
+}
+
+export function FomrCheckbox({
+  fullWidth,
+  isRequired = false,
+  labelKey,
+  label,
+  direction = "col",
+  error,
+  ...rest
+}: FormCheckboxProps) {
+  const { className, ...moreProps } = rest;
+  return (
+    <FormWrapper direction={direction} fullWidth={fullWidth}>
+      <input
+        type="checkbox"
+        id={labelKey}
+        className={`outline-none px-2 py-1 bg-gray-200 dark:bg-gray-800 not-dark:shadow border border-transparent dark:border-gray-700 rounded transition-colors duration-200 focus:border-amber-500 ${className}`}
+        {...moreProps}
+      />
+      {label && (
+        <label htmlFor={labelKey} className="select-none flex gap-1">
+          {label}
+          {isRequired && <span className="text-red-500">*</span>}
+        </label>
+      )}
       {error && <FormError message={error} />}
     </FormWrapper>
   );

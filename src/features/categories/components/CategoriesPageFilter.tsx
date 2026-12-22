@@ -1,4 +1,4 @@
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
 import { useForm, useWatch } from "react-hook-form";
 import { type SetURLSearchParams } from "react-router";
 import { FormInput } from "../../../components/ui/Forms";
@@ -19,9 +19,15 @@ function CategoriesPageFilter({
     defaultValues: { search: "" },
   });
   const filters = useWatch({ control });
+  const filtersKey = JSON.stringify(filters);
+  const prevFiltersRef = useRef(filtersKey);
 
   useEffect(() => {
+    if (prevFiltersRef.current === filtersKey) return;
+
     const timeout = setTimeout(() => {
+      prevFiltersRef.current = filtersKey;
+
       setSearchParams((prev) => {
         const params = new URLSearchParams(prev);
         Object.entries(filters).forEach(([key, value]) => {
@@ -31,11 +37,12 @@ function CategoriesPageFilter({
             params.set(key, value);
           }
         });
+        params.set("page", "1");
         return params;
       });
     }, 500);
     return () => clearTimeout(timeout);
-  }, [filters, setSearchParams]);
+  }, [filtersKey, filters, setSearchParams]);
 
   return (
     <Panel>
