@@ -8,6 +8,7 @@ import type {
 interface FormWrapperProps {
   children: React.ReactNode;
   direction?: "col" | "row";
+  fullWidth?: boolean;
 }
 
 interface FormErrorProps {
@@ -15,6 +16,7 @@ interface FormErrorProps {
 }
 
 interface FormElementProps {
+  fullWidth?: boolean;
   isRequired?: boolean;
   labelKey: string;
   label?: string;
@@ -45,11 +47,19 @@ type FormSelectProps = FormElementProps & {
   options?: SelectOptionType[];
 } & Omit<ComponentProps<"select">, "id">;
 
-function FormWrapper({ children, direction = "col" }: FormWrapperProps) {
+function FormWrapper({
+  children,
+  direction = "col",
+  fullWidth = true,
+}: FormWrapperProps) {
   const DIR = { col: "flex-col", row: "flex-row items-center" };
 
   return (
-    <div className={`w-full flex ${DIR[direction]} gap-1`}>{children}</div>
+    <div
+      className={`flex ${fullWidth ? "w-full" : ""} ${DIR[direction]} gap-1`}
+    >
+      {children}
+    </div>
   );
 }
 
@@ -58,6 +68,7 @@ function FormError({ message }: FormErrorProps) {
 }
 
 export function FormButton({
+  fullWidth,
   isRequired = false,
   labelKey,
   label,
@@ -69,7 +80,7 @@ export function FormButton({
   const { className, children, ...moreProps } = rest;
 
   return (
-    <FormWrapper direction={direction}>
+    <FormWrapper direction={direction} fullWidth={fullWidth}>
       <div className="flex gap-2 items-center justify-between">
         {label && (
           <label htmlFor={labelKey} className="select-none flex gap-1">
@@ -93,6 +104,7 @@ export function FormButton({
 }
 
 export function FormInput({
+  fullWidth,
   isRequired = false,
   labelKey,
   label,
@@ -102,7 +114,7 @@ export function FormInput({
 }: FormInputProps) {
   const { className, ...moreProps } = rest;
   return (
-    <FormWrapper direction={direction}>
+    <FormWrapper direction={direction} fullWidth={fullWidth}>
       {label && (
         <label htmlFor={labelKey} className="select-none flex gap-1">
           {label}
@@ -121,6 +133,7 @@ export function FormInput({
 }
 
 export function FormPassword({
+  fullWidth,
   isRequired = false,
   labelKey,
   label,
@@ -132,7 +145,7 @@ export function FormPassword({
   const { className, ...moreProps } = rest;
 
   return (
-    <FormWrapper direction={direction}>
+    <FormWrapper direction={direction} fullWidth={fullWidth}>
       {label && (
         <label htmlFor={labelKey} className="select-none flex gap-1">
           {label}
@@ -160,6 +173,7 @@ export function FormPassword({
 }
 
 export function FormRadioGroup({
+  fullWidth,
   isRequired = false,
   labelKey,
   label,
@@ -171,7 +185,7 @@ export function FormRadioGroup({
   onChange,
 }: FormRadioGroupProps) {
   return (
-    <FormWrapper direction={direction}>
+    <FormWrapper direction={direction} fullWidth={fullWidth}>
       {label && (
         <label htmlFor={labelKey} className="select-none flex gap-1">
           {label}
@@ -210,6 +224,7 @@ export function FormRadioGroup({
 }
 
 export function FormSelect({
+  fullWidth,
   isRequired = false,
   labelKey,
   label,
@@ -220,7 +235,7 @@ export function FormSelect({
 }: FormSelectProps) {
   const { className, ...moreProps } = rest;
   return (
-    <FormWrapper direction={direction}>
+    <FormWrapper direction={direction} fullWidth={fullWidth}>
       {label && (
         <label htmlFor={labelKey} className="select-none flex gap-1">
           {label}
@@ -244,6 +259,7 @@ export function FormSelect({
 }
 
 export function FormTextarea({
+  fullWidth,
   isRequired = false,
   labelKey,
   label,
@@ -253,7 +269,7 @@ export function FormTextarea({
 }: FormTextareaProps) {
   const { className, ...moreProps } = rest;
   return (
-    <FormWrapper direction={direction}>
+    <FormWrapper direction={direction} fullWidth={fullWidth}>
       {label && (
         <label htmlFor={labelKey} className="select-none flex gap-1">
           {label}

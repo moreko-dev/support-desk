@@ -3,7 +3,21 @@ import type {
   TicketPriorityType,
   TicketStatusType,
 } from "../lib/supabase/database.types";
+import type { SortableTicketKeys } from "../types/api.types";
 import type { SelectOptionType } from "../types/global.types";
+
+export function debounce<T extends (...args: any[]) => void>(
+  callback: T,
+  delay: number,
+) {
+  let timeout: ReturnType<typeof setTimeout>;
+  return (...args: Parameters<T>) => {
+    clearTimeout(timeout);
+    timeout = setTimeout(() => {
+      callback(...args);
+    }, delay);
+  };
+}
 
 export function getStatusOptions(all: boolean = true): SelectOptionType[] {
   const options = Object.keys(ticketStatuses).map((s) => ({
@@ -21,6 +35,18 @@ export function getPriorityOptions(all: boolean = true): SelectOptionType[] {
   }));
   if (all) options.unshift({ label: "همه", value: "all" });
   return options.slice();
+}
+
+export function getSortByOptions(): SelectOptionType[] {
+  return [
+    { label: "تاریخ ایجاد", value: "created_at" },
+    { label: "اولویت", value: "priority" },
+    { label: "تاریخ حل شدن", value: "resolved_at" },
+    { label: "وضعیت", value: "status" },
+    { label: "شماره تیکت", value: "ticket_number" },
+    { label: "عنوان", value: "title" },
+    { label: "آخرین بروزرسانی", value: "updated_at" },
+  ] as { value: SortableTicketKeys; label: string }[];
 }
 
 export function convertDate2Persian(

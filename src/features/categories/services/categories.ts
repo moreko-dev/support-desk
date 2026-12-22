@@ -1,13 +1,41 @@
 import { supabase } from "../../../lib/supabase/supabaseClient";
 import type { Category, PostableCategory } from "../../../types/api.types";
 
-export async function getCategories(): Promise<Category[] | null> {
-  const { data, error } = await supabase
+export type GetCategoriesProps = {
+  search?: string;
+  page?: number;
+};
+
+const PAGE_COUNT = 10;
+
+export async function getCategories({
+  search,
+  page = 1,
+}: GetCategoriesProps): Promise<{
+  data: Category[];
+  totalCount: number | null;
+  totalPages: number | null;
+  currentPage: number | null;
+} | null> {
+  const from = (page - 1) * PAGE_COUNT;
+  const to = from + PAGE_COUNT - 1;
+
+  let query = supabase
     .from("categories")
-    .select("*")
+    .select("*", { count: "exact" })
     .order("created_at", { ascending: false });
+
+  if (search) query = query.ilike("name", `%${search}%`);
+  query = query.range(from, to);
+
+  const { data, error, count } = await query;
   if (error) throw error;
-  return data;
+  return {
+    data,
+    currentPage: page,
+    totalCount: count,
+    totalPages: count ? Math.ceil(count / PAGE_COUNT) : null,
+  };
 }
 
 export async function getCategoryById(id?: string): Promise<Category | null> {

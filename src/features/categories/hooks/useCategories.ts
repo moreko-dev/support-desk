@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
 import { categoryQueryKeys } from "../queryKeys";
-import { getCategories } from "../services/categories";
+import { getCategories, type GetCategoriesProps } from "../services/categories";
 
-function useCategories() {
+function useCategories(filters: GetCategoriesProps) {
   return useQuery({
-    queryKey: categoryQueryKeys.all,
-    queryFn: getCategories,
+    queryKey: categoryQueryKeys.withFilter(filters),
+    queryFn: () => getCategories(filters),
   });
 }
 

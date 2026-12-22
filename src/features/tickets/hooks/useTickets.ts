@@ -1,11 +1,11 @@
 import { useQuery } from "@tanstack/react-query";
-import { getTickets } from "../services/tickets";
 import { ticketsQueryKeys } from "../queryKeys";
+import { getTickets, type GetTicketsProps } from "../services/tickets";
 
-function useTickets() {
+function useTickets(filters: GetTicketsProps) {
   return useQuery({
-    queryKey: ticketsQueryKeys.all,
-    queryFn: getTickets,
+    queryKey: ticketsQueryKeys.withFilter(filters),
+    queryFn: () => getTickets(filters),
   });
 }
 

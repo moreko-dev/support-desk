@@ -14,6 +14,10 @@ export type ResponsableTicket = Ticket & {
   category: Category | null;
   customer: Customer;
 };
+export type SortableTicketKeys = keyof Omit<
+  ResponsableTicket,
+  "category_id" | "customer_id" | "category" | "customer" | "id" | "description"
+>;
 
 export type Category = GetTableRowsType<"categories">;
 export type PartialCategory = Partial<Category>;

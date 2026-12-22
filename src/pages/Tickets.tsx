@@ -1,13 +1,27 @@
 import { LuPlus, LuTickets } from "react-icons/lu";
+import { useSearchParams } from "react-router";
 import ErrorComponent from "../components/shared/ErrorComponent";
 import LoadingComponent from "../components/shared/LoadingComponent";
 import PageHeader from "../components/shared/PageHeader";
 import Panel from "../components/ui/Panel";
 import TicketListItem from "../features/tickets/components/TicketListItem";
+import TicketsPageFilter from "../features/tickets/components/TicketsPageFilter";
 import useTickets from "../features/tickets/hooks/useTickets";
+import type { GetTicketsProps } from "../features/tickets/services/tickets";
+
+function normalizeFilters(filters: Record<string, string>): GetTicketsProps {
+  return {
+    ...filters,
+    ...(filters.status === "all" && { status: null }),
+    ...(filters.priority === "all" && { priority: null }),
+  } as GetTicketsProps;
+}
 
 function Tickets() {
-  const { data: tickets, isLoading, isError, error } = useTickets();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const filters = normalizeFilters(Object.fromEntries(searchParams.entries()));
+  const { data: result, isLoading, isError, error } = useTickets(filters);
+  const { data: tickets } = result ?? {};
 
   return (
     <div className="flex flex-col gap-2">
@@ -21,6 +35,7 @@ function Tickets() {
           label: "افزودن تیکت جدید",
         }}
       />
+      <TicketsPageFilter setSearchParams={setSearchParams} />
       <div>
         {isLoading ? (
           <Panel className="flex items-center justify-center">
