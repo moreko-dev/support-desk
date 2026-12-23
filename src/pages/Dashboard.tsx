@@ -1,10 +1,12 @@
-import Panel from "../components/ui/Panel";
+import OverallStatistics from "../features/dashboard/components/OverallStatistics";
+import TicketsTimelineCharts from "../features/dashboard/components/TicketsTimelineChart";
 
 function Dashboard() {
   return (
-    <Panel>
-      <p className="text-red-500!">این بخش فعلا در دسترس نیست!</p>
-    </Panel>
+    <div className="flex flex-col gap-2">
+      <OverallStatistics />
+      <TicketsTimelineCharts />
+    </div>
   );
 }
 
