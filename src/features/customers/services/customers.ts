@@ -6,6 +6,7 @@ export type GetCustomerProps = {
   searchBy?: Exclude<keyof Customer, "created_at" | "id">;
   undefinedPhone?: boolean;
   page?: number;
+  pageCount?: number;
 };
 
 const PAGE_COUNT = 10;
@@ -15,14 +16,15 @@ export async function getCustomers({
   searchBy = "name",
   undefinedPhone,
   page = 1,
+  pageCount = PAGE_COUNT,
 }: GetCustomerProps): Promise<{
   data: Customer[];
   totalCount: number | null;
   totalPages: number | null;
   currentPage: number | null;
 } | null> {
-  const from = (page - 1) * PAGE_COUNT;
-  const to = from + PAGE_COUNT - 1;
+  const from = (page - 1) * pageCount;
+  const to = from + pageCount - 1;
 
   let query = supabase
     .from("customers")
@@ -38,7 +40,7 @@ export async function getCustomers({
   return {
     data,
     totalCount: count,
-    totalPages: count ? Math.ceil(count / PAGE_COUNT) : null,
+    totalPages: count ? Math.ceil(count / pageCount) : null,
     currentPage: page,
   };
 }

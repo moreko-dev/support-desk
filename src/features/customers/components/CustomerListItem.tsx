@@ -19,11 +19,13 @@ import {
 import useDeleteCustomer from "../hooks/useDeleteCustomer";
 
 function CustomerListItem({
+  compact = false,
   customer,
   index,
 }: {
   customer: Customer;
   index: number;
+  compact?: boolean;
 }) {
   const normalizedIndex = toFA(index + 1);
   const normalizedCreatedAt = convertDate2Persian(customer.created_at, true);
@@ -64,7 +66,10 @@ function CustomerListItem({
   };
 
   return (
-    <Panel hoverable className="flex gap-2 items-center justify-between">
+    <Panel
+      hoverable
+      className={`flex gap-2 items-center justify-between ${compact ? "bg-none" : ""}`}
+    >
       <div className="flex gap-4 items-center flex-1">
         <span className="text-xl text-gray-700 dark:text-gray-300">
           #{normalizedIndex}
@@ -76,9 +81,11 @@ function CustomerListItem({
           <span className="text-gray-700 dark:text-gray-300 truncate">
             {customer.email}
           </span>
-          <span className="text-gray-700 dark:text-gray-300 truncate">
-            {customer.phone ?? "ثبت نشده"}
-          </span>
+          {!compact && (
+            <span className="text-gray-700 dark:text-gray-300 truncate">
+              {customer.phone ?? "ثبت نشده"}
+            </span>
+          )}
         </div>
       </div>
       <div className="flex items-center justify-end gap-2">
@@ -88,7 +95,7 @@ function CustomerListItem({
         >
           <LuEye />
         </RegularButton>
-        <Link to={`${customer.id}/edit`} className="flex">
+        <Link to={`/customers/${customer.id}/edit`} className="flex">
           <PrimaryButton className="text-base! p-1!">
             <LuPencil />
           </PrimaryButton>

@@ -3,7 +3,10 @@ import type {
   TicketPriorityType,
   TicketStatusType,
 } from "../lib/supabase/database.types";
-import type { SortableTicketKeys } from "../types/api.types";
+import type {
+  ChartPeriodResponseType,
+  SortableTicketKeys,
+} from "../types/api.types";
 import type { SelectOptionType } from "../types/global.types";
 
 export function debounce<T extends (...args: any[]) => void>(
@@ -17,6 +20,23 @@ export function debounce<T extends (...args: any[]) => void>(
       callback(...args);
     }, delay);
   };
+}
+
+export function getPersianDate(date: string) {
+  return new Intl.DateTimeFormat("fa-IR", {
+    year: "numeric",
+    month: "long",
+    day: "numeric",
+  }).format(new Date(`${date}T12:00:00`));
+}
+
+export function persianFormatChartData(
+  data: ChartPeriodResponseType,
+): ChartPeriodResponseType {
+  return data.map((item) => ({
+    date: getPersianDate(item.date),
+    total: item.total,
+  }));
 }
 
 export function toFA(value: number) {

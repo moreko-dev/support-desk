@@ -1,10 +1,9 @@
 import { IoReload } from "react-icons/io5";
 import { RegularButton } from "../ui/Buttons";
 
-
 function ErrorComponent({ error }: { error: Error }) {
   return (
-    <span className="select-none flex flex-col gap-2">
+    <span className="select-none w-full flex flex-col gap-2">
       <span className="text-red-500">
         خطایی در هنگام دریافت اطلاعات رخ داد!
       </span>

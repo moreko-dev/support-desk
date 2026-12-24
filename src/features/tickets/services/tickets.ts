@@ -19,6 +19,7 @@ export type GetTicketsProps = {
   sortBy?: SortableTicketKeys;
   ascending?: boolean;
   page?: number;
+  pageCount?: number;
 };
 
 const selectQuery = `*, customer:customers (id, name, email, phone, created_at), category:categories (id, name, description, created_at)`;
@@ -33,14 +34,15 @@ export async function getTickets({
   sortBy = "created_at",
   ascending = false,
   page = 1,
+  pageCount = PAGE_COUNT,
 }: GetTicketsProps): Promise<{
   data: ResponsableTicket[];
   totalCount: number | null;
   totalPages: number | null;
   currentPage: number | null;
 } | null> {
-  const from = (page - 1) * PAGE_COUNT;
-  const to = from + PAGE_COUNT - 1;
+  const from = (page - 1) * pageCount;
+  const to = from + pageCount - 1;
 
   let query = supabase.from("tickets").select(selectQuery, { count: "exact" });
 
@@ -57,7 +59,7 @@ export async function getTickets({
   return {
     data,
     totalCount: count,
-    totalPages: count ? Math.ceil(count / PAGE_COUNT) : null,
+    totalPages: count ? Math.ceil(count / pageCount) : null,
     currentPage: page,
   };
 }

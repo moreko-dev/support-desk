@@ -7,7 +7,7 @@ import type { GetCategoriesProps } from "../services/categories";
 
 export type CategoriesPageFilterType = Omit<
   Required<GetCategoriesProps>,
-  "page"
+  "page" | "pageCount"
 >;
 
 function CategoriesPageFilter({

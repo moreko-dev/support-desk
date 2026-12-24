@@ -40,3 +40,38 @@ export const authorTypes: Record<CommentAuthorType, string> = {
   agent: "پشتیبان",
   customer: "مشتری",
 };
+
+export const periodSelectOption = [
+  { label: "۷ روز اخیر", value: "7d" },
+  { label: "۱۰ روز اخیر", value: "10d" },
+  { label: "۱ ماه اخیر", value: "1m" },
+  { label: "۳ ماه اخیر", value: "3m" },
+  // { label: "۶ ماه اخیر", value: "6m" },
+  { label: "۱ سال اخیر", value: "1y" },
+  { label: "کل", value: "all" },
+];
+
+export const chartsStyleClassnames = [
+  "text-indigo-500 dark:text-indigo-400",
+  "[&_.recharts-cartesian-grid_line]:stroke-gray-200",
+  "dark:[&_.recharts-cartesian-grid_line]:stroke-gray-700",
+  "[&_.recharts-cartesian-axis-line]:stroke-gray-300",
+  "dark:[&_.recharts-cartesian-axis-line]:stroke-gray-600",
+  "[&_.recharts-cartesian-axis-tick-line]:stroke-gray-300",
+  "dark:[&_.recharts-cartesian-axis-tick-line]:stroke-gray-600",
+  "[&_.recharts-cartesian-axis-tick-value]:fill-gray-600",
+  "dark:[&_.recharts-cartesian-axis-tick-value]:fill-gray-400",
+  "[&_.recharts-tooltip-cursor]:stroke-gray-300",
+  "dark:[&_.recharts-tooltip-cursor]:stroke-gray-600",
+  "[&_.recharts-active-dot_circle]:stroke-white",
+  "dark:[&_.recharts-active-dot_circle]:stroke-gray-900",
+  "[&_.recharts-default-tooltip]:!rounded-md",
+  "[&_.recharts-default-tooltip]:!bg-white",
+  "[&_.recharts-default-tooltip]:!border-gray-200",
+  "dark:[&_.recharts-default-tooltip]:!bg-gray-800",
+  "dark:[&_.recharts-default-tooltip]:!border-gray-700",
+  "[&_.recharts-tooltip-label]:text-gray-900",
+  "dark:[&_.recharts-tooltip-label]:text-gray-100",
+  "[&_.recharts-tooltip-item]:!text-indigo-500",
+  "dark:[&_.recharts-tooltip-item]:!text-indigo-400",
+].join(" ");

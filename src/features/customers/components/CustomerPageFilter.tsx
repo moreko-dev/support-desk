@@ -9,7 +9,10 @@ import {
 import Panel from "../../../components/ui/Panel";
 import type { GetCustomerProps } from "../services/customers";
 
-export type CustomerPageFilterType = Omit<Required<GetCustomerProps>, "page">;
+export type CustomerPageFilterType = Omit<
+  Required<GetCustomerProps>,
+  "page" | "pageCount"
+>;
 
 function CustomerPageFilter({
   setSearchParams,

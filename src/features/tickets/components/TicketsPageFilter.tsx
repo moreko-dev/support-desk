@@ -29,7 +29,7 @@ import type { GetTicketsProps } from "../services/tickets";
 
 export type TicketPageFilterType = Omit<
   Required<GetTicketsProps>,
-  "page" | "priority" | "status"
+  "page" | "priority" | "status" | "pageCount"
 > & {
   priority: TicketPriorityType | "all";
   status: TicketStatusType | "all";

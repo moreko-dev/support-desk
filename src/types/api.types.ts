@@ -34,3 +34,6 @@ export type PostableComment = Omit<Comment, OmitableFields>;
 export type TicketActivity = GetTableRowsType<"ticket_activities">;
 export type PartialTicketActivity = Partial<TicketActivity>;
 export type PostableTicketActivity = Omit<TicketActivity, OmitableFields>;
+
+export type ChartPeriodType = "7d" | "10d" | "1m" | "3m" | "6m" | "1y" | "all";
+export type ChartPeriodResponseType = { date: string; total: number }[];

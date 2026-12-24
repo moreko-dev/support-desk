@@ -45,7 +45,7 @@ const stats: OverallCardProps[] = [
 function OverallStatistics() {
   return (
     <Panel>
-      <h3 className="text-xl border-b border-gray-200 dark:border-gray-800 pb-2 mb-2">
+      <h3 className="font-bold text-xl border-b border-gray-200 dark:border-gray-800 pb-2 mb-2">
         آمار کلی
       </h3>
       <div className="flex flex-nowrap gap-2 overflow-x-auto py-2">
