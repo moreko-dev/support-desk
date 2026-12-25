@@ -28,6 +28,19 @@ export function PrimaryButton(props: ButtonProps) {
   );
 }
 
+export function WarningButton(props: ButtonProps) {
+  const { children, className, ...rest } = props;
+
+  return (
+    <RegularButton
+      className={`text-gray-50! bg-amber-500! border-amber-600! dark:border-amber-400! hover:bg-amber-600! ${className}`}
+      {...rest}
+    >
+      {children}
+    </RegularButton>
+  );
+}
+
 export function GhostButton(props: ButtonProps) {
   const { children, className, ...rest } = props;
 

@@ -75,3 +75,18 @@ export const chartsStyleClassnames = [
   "[&_.recharts-tooltip-item]:!text-indigo-500",
   "dark:[&_.recharts-tooltip-item]:!text-indigo-400",
 ].join(" ");
+
+export const MAX_FILE_SIZE = 10 * 1024 * 1024;
+
+export const ALLOWED_TYPES = [
+  "image/jpeg",
+  "image/png",
+  "image/webp",
+  "image/gif",
+  "application/pdf",
+  "application/msword",
+  "application/vnd.openxmlformats-officedocument.wordprocessingml.document",
+  "text/plain",
+  "text/csv",
+  "application/zip",
+];

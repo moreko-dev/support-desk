@@ -1,4 +1,9 @@
-import { ticketPriorities, ticketStatuses } from "../constants/Constants";
+import {
+  ALLOWED_TYPES,
+  MAX_FILE_SIZE,
+  ticketPriorities,
+  ticketStatuses,
+} from "../constants/Constants";
 import type {
   TicketPriorityType,
   TicketStatusType,
@@ -9,7 +14,7 @@ import type {
 } from "../types/api.types";
 import type { SelectOptionType } from "../types/global.types";
 
-export function debounce<T extends (...args: any[]) => void>(
+export function debounce<T extends (...args: unknown[]) => void>(
   callback: T,
   delay: number,
 ) {
@@ -19,6 +24,30 @@ export function debounce<T extends (...args: any[]) => void>(
     timeout = setTimeout(() => {
       callback(...args);
     }, delay);
+  };
+}
+
+export function validateFile(file: File): {
+  valid: boolean;
+  message: string | null;
+} {
+  if (file.size > MAX_FILE_SIZE) {
+    return {
+      valid: false,
+      message: "حجم فایل نباید بیشتر از ۱۰ مگابایت باشد.",
+    };
+  }
+
+  if (!ALLOWED_TYPES.includes(file.type)) {
+    return {
+      valid: false,
+      message: "فرمت فایل انتخاب‌شده مجاز نیست.",
+    };
+  }
+
+  return {
+    valid: true,
+    message: null,
   };
 }
 

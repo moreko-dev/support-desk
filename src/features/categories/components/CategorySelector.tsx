@@ -9,7 +9,7 @@ import useCategories from "../hooks/useCategories";
 interface CategorySelectorProps {
   hideModal: () => void;
   value: string | null;
-  onChange: (...event: any[]) => void;
+  onChange: (...event: unknown[]) => void;
   isOpen: boolean;
 }
 
@@ -19,7 +19,8 @@ function CategorySelector({
   onChange,
   isOpen,
 }: CategorySelectorProps) {
-  const { data: categories, isLoading, isError, error } = useCategories();
+  const { data: result, isLoading, isError, error } = useCategories({});
+  const { data: categories } = result ?? {};
   const [selectedCategory, setSelectedCategory] = useState<string | null>(
     value,
   );

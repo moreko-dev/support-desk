@@ -1,4 +1,4 @@
-import { useForm, useWatch } from "react-hook-form";
+import { Controller, useForm, useWatch } from "react-hook-form";
 import toast from "react-hot-toast";
 import { LuLoader, LuSend } from "react-icons/lu";
 import { PrimaryButton } from "../../../components/ui/Buttons";
@@ -7,10 +7,12 @@ import Panel from "../../../components/ui/Panel";
 import { commentTypes } from "../../../constants/Constants";
 import type { CommentType } from "../../../lib/supabase/database.types";
 import useCreateComment from "../../comments/hooks/useCreateComment";
+import AttachFileButton from "./AttachFileButton";
 
 type ChatSenderFormType = {
   text: string;
   type: CommentType;
+  file: File;
 };
 
 function TicketConversationSender({ ticketId }: { ticketId: string }) {
@@ -59,12 +61,21 @@ function TicketConversationSender({ ticketId }: { ticketId: string }) {
               required: "متن پیام باید مقدار معتبر داشته باشد!",
             })}
           />
-          <PrimaryButton
-            className="text-base! rounded-full absolute top-1 left-1"
-            disabled={isPending}
-          >
-            {isPending ? <LuLoader className="animate-spin" /> : <LuSend />}
-          </PrimaryButton>
+          <div className="absolute top-1 left-1 flex gap-1">
+            <Controller
+              name="file"
+              control={control}
+              render={({ field }) => (
+                <AttachFileButton onChange={field.onChange} />
+              )}
+            />
+            <PrimaryButton
+              className="text-base! rounded-full"
+              disabled={isPending}
+            >
+              {isPending ? <LuLoader className="animate-spin" /> : <LuSend />}
+            </PrimaryButton>
+          </div>
         </div>
         <div className="flex items-center justify-between">
           <FormSelect

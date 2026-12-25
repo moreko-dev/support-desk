@@ -9,7 +9,7 @@ import useCustomers from "../../customers/hooks/useCustomers";
 interface CustomerSelectorProps {
   hideModal: () => void;
   value: string | null;
-  onChange: (...event: any[]) => void;
+  onChange: (...event: unknown[]) => void;
   isOpen: boolean;
 }
 
@@ -19,7 +19,8 @@ function CustomerSelector({
   onChange,
   isOpen,
 }: CustomerSelectorProps) {
-  const { data: customers, isLoading, isError, error } = useCustomers();
+  const { data: result, isLoading, isError, error } = useCustomers({});
+  const { data: customers } = result ?? {};
   const [selectedCustomer, setSelectedCustomer] = useState<string | null>(
     value,
   );
