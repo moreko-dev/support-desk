@@ -40,7 +40,12 @@ function LatestCustomers() {
           </div>
         ) : (
           customers.map((customer, index) => (
-            <CustomerListItem customer={customer} index={index} compact />
+            <CustomerListItem
+              key={customer.id}
+              customer={customer}
+              index={index}
+              compact
+            />
           ))
         )}
       </div>

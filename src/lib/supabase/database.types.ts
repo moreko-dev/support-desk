@@ -54,6 +54,58 @@ export type Database = {
   };
   public: {
     Tables: {
+      attachments: {
+        Row: {
+          comment_id: string;
+          created_at: string;
+          file_name: string;
+          file_path: string;
+          file_size: number;
+          id: string;
+          mime_type: string;
+          ticket_id: string;
+          uploaded_by: string;
+        };
+        ComputedFields: never;
+        Insert: {
+          comment_id?: string;
+          created_at?: string;
+          file_name?: string;
+          file_path?: string;
+          file_size?: number;
+          id?: string;
+          mime_type?: string;
+          ticket_id?: string;
+          uploaded_by?: string;
+        };
+        Update: {
+          comment_id?: string;
+          created_at?: string;
+          file_name?: string;
+          file_path?: string;
+          file_size?: number;
+          id?: string;
+          mime_type?: string;
+          ticket_id?: string;
+          uploaded_by?: string;
+        };
+        Relationships: [
+          {
+            foreignKeyName: "attachments_comment_id_fkey";
+            columns: ["comment_id"];
+            isOneToOne: false;
+            referencedRelation: "comments";
+            referencedColumns: ["id"];
+          },
+          {
+            foreignKeyName: "attachments_ticket_id_fkey";
+            columns: ["ticket_id"];
+            isOneToOne: false;
+            referencedRelation: "tickets";
+            referencedColumns: ["id"];
+          },
+        ];
+      };
       categories: {
         Row: {
           created_at: string;
@@ -78,12 +130,12 @@ export type Database = {
       };
       comments: {
         Row: {
-          author_type: CommentAuthorType;
+          author_type: string;
           content: string;
           created_at: string;
           id: string;
           ticket_id: string;
-          type: CommentType;
+          type: string;
         };
         ComputedFields: never;
         Insert: {
@@ -92,7 +144,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           ticket_id?: string;
-          type?: CommentType;
+          type?: string;
         };
         Update: {
           author_type?: string;
@@ -100,7 +152,7 @@ export type Database = {
           created_at?: string;
           id?: string;
           ticket_id?: string;
-          type?: CommentType;
+          type?: string;
         };
         Relationships: [
           {
@@ -139,7 +191,7 @@ export type Database = {
       };
       ticket_activities: {
         Row: {
-          action: ActivityActionType;
+          action: string;
           created_at: string;
           id: string;
           new_value: string | null;
@@ -148,7 +200,7 @@ export type Database = {
         };
         ComputedFields: never;
         Insert: {
-          action?: ActivityActionType;
+          action?: string;
           created_at?: string;
           id?: string;
           new_value?: string | null;
@@ -156,7 +208,7 @@ export type Database = {
           ticket_id?: string;
         };
         Update: {
-          action?: ActivityActionType;
+          action?: string;
           created_at?: string;
           id?: string;
           new_value?: string | null;
@@ -180,9 +232,9 @@ export type Database = {
           customer_id: string;
           description: string;
           id: string;
-          priority: TicketPriorityType;
+          priority: string;
           resolved_at: string | null;
-          status: TicketStatusType;
+          status: string;
           ticket_number: number;
           title: string;
           updated_at: string;
@@ -194,9 +246,9 @@ export type Database = {
           customer_id?: string;
           description?: string;
           id?: string;
-          priority?: TicketPriorityType;
+          priority?: string;
           resolved_at?: string | null;
-          status?: TicketStatusType;
+          status?: string;
           ticket_number?: number;
           title?: string;
           updated_at?: string;
@@ -207,9 +259,9 @@ export type Database = {
           customer_id?: string;
           description?: string;
           id?: string;
-          priority?: TicketPriorityType;
+          priority?: string;
           resolved_at?: string | null;
-          status?: TicketStatusType;
+          status?: string;
           ticket_number?: number;
           title?: string;
           updated_at?: string;
@@ -236,7 +288,20 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
-      [_ in never]: never;
+      get_customer_chart: {
+        Args: { p_period?: string };
+        Returns: {
+          date: string;
+          total: number;
+        }[];
+      };
+      get_ticket_chart: {
+        Args: { p_period?: string };
+        Returns: {
+          date: string;
+          total: number;
+        }[];
+      };
     };
     Enums: {
       [_ in never]: never;

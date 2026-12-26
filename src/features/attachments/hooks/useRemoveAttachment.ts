@@ -1,9 +1,13 @@
 import { useMutation } from "@tanstack/react-query";
+import { deleteAttachment } from "../services/attachments";
 import { removeAttachment } from "../services/storage";
 
 function useRemoveAttachment() {
   return useMutation({
-    mutationFn: (path: string) => removeAttachment(path),
+    mutationFn: async (path: string) => {
+      await removeAttachment(path);
+      await deleteAttachment(path);
+    },
   });
 }
 

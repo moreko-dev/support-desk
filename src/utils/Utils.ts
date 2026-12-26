@@ -14,6 +14,17 @@ import type {
 } from "../types/api.types";
 import type { SelectOptionType } from "../types/global.types";
 
+export function formatBytes(bytes: number): string {
+  const UNITS = ["b", "kb", "mb"] as const;
+  let value = bytes;
+  let unit = 0;
+  while (unit < UNITS.length - 1 && Number(value.toFixed(2)) >= 1024) {
+    value /= 1024;
+    unit++;
+  }
+  return `${Number(value.toFixed(2))}${UNITS[unit]}`;
+}
+
 export function debounce<T extends (...args: unknown[]) => void>(
   callback: T,
   delay: number,

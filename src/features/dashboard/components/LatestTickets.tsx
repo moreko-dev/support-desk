@@ -39,7 +39,9 @@ function LatestTickets() {
             </span>
           </div>
         ) : (
-          tickets.map((ticket) => <CompactedTicketListItem ticket={ticket} />)
+          tickets.map((ticket) => (
+            <CompactedTicketListItem key={ticket.id} ticket={ticket} />
+          ))
         )}
       </div>
     </Panel>

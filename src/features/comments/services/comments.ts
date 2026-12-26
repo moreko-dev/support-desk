@@ -1,19 +1,27 @@
 import { supabase } from "../../../lib/supabase/supabaseClient";
-import type { Comment, PostableComment } from "../../../types/api.types";
+import type {
+  Comment,
+  PostableComment,
+  ResponsableComment,
+} from "../../../types/api.types";
 
-export async function getComments(): Promise<Comment[] | null> {
+const selectQuery = `*, attachments (*)`;
+
+export async function getComments(): Promise<ResponsableComment[] | null> {
   const { data, error } = await supabase
     .from("comments")
-    .select("*")
+    .select(selectQuery)
     .order("created_at", { ascending: false });
   if (error) throw error;
   return data;
 }
 
-export async function getCommentById(id: string): Promise<Comment | null> {
+export async function getCommentById(
+  id: string,
+): Promise<ResponsableComment | null> {
   const { data, error } = await supabase
     .from("comments")
-    .select("*")
+    .select(selectQuery)
     .eq("id", id)
     .single();
   if (error) throw error;
@@ -22,10 +30,10 @@ export async function getCommentById(id: string): Promise<Comment | null> {
 
 export async function getCommentsByTicketId(
   ticketId: string,
-): Promise<Comment[] | null> {
+): Promise<ResponsableComment[] | null> {
   const { data, error } = await supabase
     .from("comments")
-    .select("*")
+    .select(selectQuery)
     .eq("ticket_id", ticketId)
     .order("created_at", { ascending: true });
   if (error) throw error;

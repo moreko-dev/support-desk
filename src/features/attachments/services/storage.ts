@@ -17,9 +17,12 @@ export async function uploadAttachment(
   return data;
 }
 
-export function getAttachmentPublicURl(path: string): string {
-  const { data } = supabase.storage.from(BUCKET_NAME).getPublicUrl(path);
-  return data.publicUrl;
+export async function getAttachmentSignedUrl(path: string): Promise<string> {
+  const { data, error } = await supabase.storage
+    .from(BUCKET_NAME)
+    .createSignedUrl(path, 60 * 60);
+  if (error) throw error;
+  return data.signedUrl;
 }
 
 export async function removeAttachment(path: string) {

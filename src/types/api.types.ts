@@ -30,6 +30,9 @@ export type PostableCustomer = Omit<Customer, OmitableFields>;
 export type Comment = GetTableRowsType<"comments">;
 export type PartialComment = Partial<Comment>;
 export type PostableComment = Omit<Comment, OmitableFields>;
+export type ResponsableComment = Comment & {
+  attachments: Attachment[];
+};
 
 export type TicketActivity = GetTableRowsType<"ticket_activities">;
 export type PartialTicketActivity = Partial<TicketActivity>;
@@ -43,3 +46,7 @@ export type UploadedFileResponseType = {
   path: string;
   fullPath: string;
 };
+
+export type Attachment = GetTableRowsType<"attachments">;
+export type PartialAttachment = Partial<Attachment>;
+export type PostableAttachment = Omit<Attachment, OmitableFields>;

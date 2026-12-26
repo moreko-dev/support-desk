@@ -4,20 +4,16 @@ import { GrAttachment } from "react-icons/gr";
 import { WarningButton } from "../../../components/ui/Buttons";
 import { validateFile } from "../../../utils/Utils";
 
-function AttachFileButton({
-  onChange,
-}: {
-  onChange: (...event: unknown[]) => void;
-}) {
+function AttachFileButton({ onChange }: { onChange: (file: File) => void }) {
   const uploadInputRef = useRef<HTMLInputElement>(null);
 
   const handleUploadButton = () => {
     uploadInputRef.current?.click();
   };
 
-  const handleUploadInputChange: React.ChangeEventHandler<HTMLInputElement> = (
-    event,
-  ) => {
+  const handleUploadInputChange: React.ChangeEventHandler<
+    HTMLInputElement
+  > = async (event) => {
     const files = event.currentTarget.files;
     if (!files || files?.length === 0) {
       toast.error("فایلی انتخاب نشده است!");
@@ -34,6 +30,7 @@ function AttachFileButton({
 
   return (
     <WarningButton
+      type="button"
       className="text-base! rounded-full"
       onClick={handleUploadButton}
     >

@@ -92,10 +92,10 @@ export function TicketActivityTimeline({ activities }: Props) {
         >
           <div className="flex gap-2 items-center">
             <span
-              className={`size-3 rounded-full ${dotColors[activity.action]}`}
+              className={`size-3 rounded-full ${dotColors[activity.action as ActivityActionType]}`}
             />
             <p className="text-sm font-medium text-gray-800 dark:text-gray-100">
-              {messages[activity.action](activity)}
+              {messages[activity.action as ActivityActionType](activity)}
             </p>
           </div>
           <time
