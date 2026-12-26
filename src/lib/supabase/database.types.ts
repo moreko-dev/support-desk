@@ -288,6 +288,68 @@ export type Database = {
       [_ in never]: never;
     };
     Functions: {
+      create_comment_with_attachments: {
+        Args: { p_attachments: Json; p_comment: Json };
+        Returns: {
+          author_type: string;
+          content: string;
+          created_at: string;
+          id: string;
+          ticket_id: string;
+          type: string;
+        }[];
+        SetofOptions: {
+          from: "*";
+          to: "comments";
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
+      };
+      create_ticket_with_activity:
+        | {
+            Args: { p_payload: Json };
+            Returns: {
+              category_id: string | null;
+              created_at: string;
+              customer_id: string;
+              description: string;
+              id: string;
+              priority: string;
+              resolved_at: string | null;
+              status: string;
+              ticket_number: number;
+              title: string;
+              updated_at: string;
+            }[];
+            SetofOptions: {
+              from: "*";
+              to: "tickets";
+              isOneToOne: false;
+              isSetofReturn: true;
+            };
+          }
+        | {
+            Args: { p_author: string; p_description: string; p_payload: Json };
+            Returns: {
+              category_id: string | null;
+              created_at: string;
+              customer_id: string;
+              description: string;
+              id: string;
+              priority: string;
+              resolved_at: string | null;
+              status: string;
+              ticket_number: number;
+              title: string;
+              updated_at: string;
+            }[];
+            SetofOptions: {
+              from: "*";
+              to: "tickets";
+              isOneToOne: false;
+              isSetofReturn: true;
+            };
+          };
       get_customer_chart: {
         Args: { p_period?: string };
         Returns: {
@@ -301,6 +363,28 @@ export type Database = {
           date: string;
           total: number;
         }[];
+      };
+      update_ticket_with_activities: {
+        Args: { p_id: string; p_payload: Json };
+        Returns: {
+          category_id: string | null;
+          created_at: string;
+          customer_id: string;
+          description: string;
+          id: string;
+          priority: string;
+          resolved_at: string | null;
+          status: string;
+          ticket_number: number;
+          title: string;
+          updated_at: string;
+        }[];
+        SetofOptions: {
+          from: "*";
+          to: "tickets";
+          isOneToOne: false;
+          isSetofReturn: true;
+        };
       };
     };
     Enums: {

@@ -16,7 +16,7 @@ import {
 import Panel from "../components/ui/Panel";
 import CategorySelector from "../features/categories/components/CategorySelector";
 import CustomerSelector from "../features/tickets/components/CustomerSelector";
-import { useCreateTicketWithComment } from "../features/tickets/hooks/useCreateTicket";
+import useCreateTicketWithComment from "../features/tickets/hooks/useCreateTicket";
 import useTicket from "../features/tickets/hooks/useTicket";
 import useUpdateTicket from "../features/tickets/hooks/useUpdateTicket";
 import usePage from "../hooks/usePage";

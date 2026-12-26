@@ -1,4 +1,5 @@
 import type {
+  CommentAuthorType,
   TicketPriorityType,
   TicketStatusType,
 } from "../../../lib/supabase/database.types";
@@ -8,7 +9,6 @@ import type {
   ResponsableTicket,
   SortableTicketKeys,
 } from "../../../types/api.types";
-import { createTicketActivities } from "../../ticket-activities/services/ticketActivities";
 
 export type GetTicketsProps = {
   search?: string;
@@ -80,76 +80,43 @@ export async function getTicketById(
 export async function createTicket(
   payload: PostableTicket,
 ): Promise<ResponsableTicket> {
-  const { data, error } = await supabase
-    .from("tickets")
-    .insert(payload)
-    .select(selectQuery)
-    .single();
-  if (error) throw error;
-  // Create log
-  await createTicketActivities({
-    action: "created",
-    new_value: null,
-    old_value: null,
-    ticket_id: data.id,
+  const { data, error } = await supabase.rpc("create_ticket_with_activity", {
+    p_payload: payload,
   });
-  return data;
+  if (error) throw error;
+  return data[0] as ResponsableTicket;
+}
+
+export async function createTicketWithComment(
+  ticket: PostableTicket,
+  description: string,
+  author: CommentAuthorType,
+): Promise<ResponsableTicket> {
+  const { data, error } = await supabase.rpc("create_ticket_with_activity", {
+    p_payload: ticket,
+    p_description: description,
+    p_author: author,
+  });
+  if (error) throw error;
+  const newTicket = await getTicketById(data[0].id);
+  if (!newTicket) throw new Error("Ticket not found!");
+  return newTicket;
 }
 
 export async function updateTicket(
   id: string,
   payload: Partial<PostableTicket>,
 ): Promise<ResponsableTicket> {
-  const oldTicket = await getTicketById(id);
-  if (!oldTicket) throw new Error("Ticket not found!");
-  const { data, error } = await supabase
-    .from("tickets")
-    .update({
-      ...payload,
-      ...(payload.status === "resolved"
-        ? {
-            resolved_at: new Date().toISOString(),
-          }
-        : { resolved_at: null }),
-    })
-    .eq("id", id)
-    .select(selectQuery)
-    .single();
+  const { error } = await supabase.rpc("update_ticket_with_activities", {
+    p_id: id,
+    p_payload: payload,
+  });
   if (error) throw error;
-  if (oldTicket.status !== data.status) {
-    if (oldTicket.status === "resolved" && data.status === "open") {
-      await createTicketActivities({
-        action: "reopened",
-        new_value: data.status,
-        old_value: oldTicket.status,
-        ticket_id: data.id,
-      });
-    } else {
-      await createTicketActivities({
-        action: "status_changed",
-        new_value: data.status,
-        old_value: oldTicket.status,
-        ticket_id: data.id,
-      });
-    }
+  const updatedTicket = await getTicketById(id);
+  if (!updatedTicket) {
+    throw new Error("Ticket not found!");
   }
-  if (oldTicket.priority !== data.priority) {
-    await createTicketActivities({
-      action: "priority_changed",
-      new_value: data.priority,
-      old_value: oldTicket.priority,
-      ticket_id: data.id,
-    });
-  }
-  if (oldTicket.category_id !== data.category_id) {
-    await createTicketActivities({
-      action: "category_changed",
-      new_value: data.category ? data.category.name : null,
-      old_value: oldTicket.category ? oldTicket.category.name : null,
-      ticket_id: data.id,
-    });
-  }
-  return data;
+  return updatedTicket;
 }
 
 export async function deleteTicket(id: string) {
