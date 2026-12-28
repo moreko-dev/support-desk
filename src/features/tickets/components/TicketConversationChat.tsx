@@ -48,7 +48,7 @@ function SingleConversationChat({ comment }: { comment: ResponsableComment }) {
         {authorTypes[comment.author_type as CommentAuthorType]}
       </span>
       {commentAttachments.length !== 0 && (
-        <div className="flex gap-2 mb-2 flex-row-reverse">
+        <div className="flex gap-2 mb-2 flex-row-reverse flex-wrap">
           {commentAttachments.map((item) => (
             <AttachmentItem key={item.id} attachment={item} />
           ))}

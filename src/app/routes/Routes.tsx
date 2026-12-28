@@ -1,4 +1,5 @@
 import { createBrowserRouter, type RouteObject } from "react-router";
+import NotFound from "../../layouts/not-found/NotFount";
 import PanelLayout from "../../layouts/support-panel/PanelLayout";
 import Auth from "../../pages/Auth";
 import Categories from "../../pages/Categories";
@@ -66,6 +67,10 @@ const routes: RouteObject[] = [
   {
     path: "/auth",
     element: <Auth />,
+  },
+  {
+    path: "/*",
+    element: <NotFound />,
   },
 ];
 
